@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import ProjectItem from "../components/ProjectItem.astro";
 import Figure from "../components/Figure.astro";
 import TagList from "../components/TagList.astro";
+import SectionLink from "../components/SectionLink.astro";
 import { site } from "../site.config";
 import { resume } from "../resume.config";
 import { sortedProjects } from "../lib/projects";
@@ -54,7 +55,10 @@ const withRole = (text: string, role?: string) => {
       </div>
       <section class="education-overview" id="education" aria-labelledby="background-title">
         <p class="eyebrow">Oregon State University</p>
-        <h2 id="background-title">Education & experience</h2>
+        <div class="heading-line">
+          <h2 id="background-title">Education & experience</h2>
+          <SectionLink id="education" label="Education & experience" />
+        </div>
         <ol class="education-timeline" aria-label="Education and experience timeline">
           {resume.timeline.map((entry) => (
             <li class:list={{ graduation: entry.graduation }}>
@@ -79,19 +83,30 @@ const withRole = (text: string, role?: string) => {
       <div class="section-heading has-control">
         <div>
           <p class="eyebrow">01 · Robotics & embodied AI</p>
-          <h2 id="work-title">Humanoid + Hardware</h2>
+          <div class="heading-line">
+            <h2 id="work-title">Humanoid + Hardware</h2>
+            <SectionLink id="projects" label="Humanoid + Hardware" />
+          </div>
         </div>
         <button id="demo-playback" type="button" hidden>Pause demos</button>
       </div>
-      <h3 class="project-group-title">Simulation</h3>
+      <div class="heading-line group-heading">
+        <h3 class="project-group-title" id="simulation">Simulation</h3>
+        <SectionLink id="simulation" label="Humanoid simulation" />
+      </div>
       <ul class="project-grid project-grid-three">
         {humanoid.map((project) => <ProjectItem project={project} number={projects.indexOf(project) + 1} />)}
       </ul>
-      <section class="hardware-section" id="beyond" aria-labelledby="hardware-title">
+      <section class="hardware-section" id="hardware" aria-labelledby="hardware-title">
+        {/* Older shared links point at #beyond; keep them landing here. */}
+        <span class="anchor-alias" id="beyond" aria-hidden="true"></span>
         <div class="section-heading">
           <div>
             <p class="eyebrow">From simulation to the workshop</p>
-            <h3 id="hardware-title">Physical Hardware & AR/VR</h3>
+            <div class="heading-line">
+              <h3 id="hardware-title">Physical Hardware & AR/VR</h3>
+              <SectionLink id="hardware" label="Physical Hardware & AR/VR" />
+            </div>
           </div>
         </div>
         <article class="hardware-showcase">
@@ -144,7 +159,10 @@ const withRole = (text: string, role?: string) => {
       <div class="section-heading">
         <div>
           <p class="eyebrow">02 · AI & software engineering</p>
-          <h2 id="ai-title">RAG & Agents</h2>
+          <div class="heading-line">
+            <h2 id="ai-title">RAG & Agents</h2>
+            <SectionLink id="ai-software" label="RAG & Agents" />
+          </div>
         </div>
       </div>
       <ul class="project-grid">
@@ -156,7 +174,10 @@ const withRole = (text: string, role?: string) => {
       <div class="section-heading">
         <div>
           <p class="eyebrow">03 · Perception & manipulation</p>
-          <h2 id="vision-title">Computer Vision & VLA</h2>
+          <div class="heading-line">
+            <h2 id="vision-title">Computer Vision & VLA</h2>
+            <SectionLink id="vision-vla" label="Computer Vision & VLA" />
+          </div>
         </div>
       </div>
       <ul class="project-grid project-grid-three">
@@ -168,7 +189,10 @@ const withRole = (text: string, role?: string) => {
       <div class="section-heading">
         <div>
           <p class="eyebrow">Graduate coursework</p>
-          <h2 id="coursework-title">Language and 3D learning</h2>
+          <div class="heading-line">
+            <h2 id="coursework-title">Language and 3D learning</h2>
+            <SectionLink id="coursework" label="Language and 3D learning" />
+          </div>
         </div>
       </div>
       <ul class="supporting-projects">

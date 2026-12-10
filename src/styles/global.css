@@ -350,6 +350,82 @@ a:focus-visible {
   margin: 0;
 }
 
+/* A heading plus its copy-link icon (SectionLink), side by side. The
+   wrapper carries the spacing so the icon centers on the heading text. */
+.heading-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.education-overview .heading-line {
+  margin-bottom: 0.75rem;
+}
+
+.education-overview .heading-line h2,
+.group-heading .project-group-title {
+  margin: 0;
+}
+
+.group-heading {
+  margin-bottom: var(--space-3);
+}
+
+.section-link {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--faint);
+  border-radius: 2px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.section-link:hover,
+.section-link:focus-visible,
+.section-link[data-copied] {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.section-link svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.section-link-tip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.section-link[data-copied] .section-link-tip {
+  opacity: 1;
+}
+
+/* An old anchor kept so earlier shared links still land on the same spot. */
+.anchor-alias {
+  display: block;
+  scroll-margin-top: var(--space-4);
+}
+
 .project-grid {
   list-style: none;
   padding: 0;

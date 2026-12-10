@@ -1,0 +1,61 @@
+---
+/**
+ * A small link icon that sits beside a section heading. Clicking it copies
+ * a URL that opens the page scrolled to that section (e.g. /#hardware).
+ * Without JavaScript or clipboard access it is still a plain #anchor link,
+ * so the address bar ends up holding the shareable URL either way.
+ */
+interface Props {
+  /** The id of the element the link should open at. */
+  id: string;
+  /** The section's name, for screen readers ("Copy link to …"). */
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<a
+  class="section-link"
+  href={`#${id}`}
+  data-section-link
+  aria-label={`Copy link to ${label}`}
+  title="Copy link to this section"
+>
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+    <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1" />
+    <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1" />
+  </svg>
+  <span class="section-link-tip" aria-hidden="true">Link copied</span>
+</a>
+
+<script>
+  // One live region announces the copy for screen readers.
+  const status = document.createElement("span");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  document.body.append(status);
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-section-link]")) {
+    link.addEventListener("click", async (event) => {
+      if (!navigator.clipboard) return; // let the plain #anchor navigation happen
+      event.preventDefault();
+      const hash = link.getAttribute("href") ?? "";
+      const url = `${location.origin}${location.pathname}${hash}`;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        location.hash = hash; // copy refused: fall back to the anchor jump
+        return;
+      }
+      // Put the section link in the address bar too, without a scroll jump.
+      history.replaceState(null, "", hash);
+      link.dataset.copied = "";
+      status.textContent = "Link copied";
+      window.setTimeout(() => {
+        delete link.dataset.copied;
+        status.textContent = "";
+      }, 1600);
+    });
+  }
+</script>
