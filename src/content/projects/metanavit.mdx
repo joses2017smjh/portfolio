@@ -171,8 +171,8 @@ price, paid from AWS Free plan credits.
   approval, assumes a deploy role through OIDC (no stored AWS keys), runs the deploy script with the image
   digest through SSM Run Command, and smoke-tests the public URL. A rollback is a run with the previous
   digest.
-- **Limits.** There is no WAF. A deploy takes the API down for a time not yet measured, and the pipeline
-  has run end to end once. Claude answers stay off until an Anthropic key is stored. The host role can read
+- **Limits.** There is no WAF. A deploy takes the API down for a time not yet measured; the pipeline has
+  deployed `main` more than once, most recently on 2026-12-16. Claude answers stay off until an Anthropic key is stored. The host role can read
   every parameter in the account; a narrower policy is planned.
 
 ## Approval-gated agent file changes

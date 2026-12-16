@@ -1206,7 +1206,6 @@
       "value": [
         "no WAF",
         "a deploy takes the API down for an unmeasured time",
-        "the deploy pipeline has run end to end once",
         "the host role can read every SSM parameter"
       ],
       "source": [
@@ -1214,7 +1213,8 @@
         "doc/deploy.md:68",
         "README.md:205",
         "doc/deploy.md:51"
-      ]
+      ],
+      "note": "2026-12-16: 'the deploy pipeline has run end to end once' removed; the pipeline deployed main d303a76 on 2026-12-16 (GitHub Actions run 47246786140), after the 2026-11-25 deploy"
     }
   }
 }
