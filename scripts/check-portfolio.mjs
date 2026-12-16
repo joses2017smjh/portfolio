@@ -82,7 +82,7 @@ for (const evidence of ["1,520 matches", "1.0229", "0.9407 closing market", "86.
   assert.ok(soccer.includes(evidence), `Missing soccer result boundary: ${evidence}`);
 }
 const metanavit = plain(readPage("projects/metanavit"));
-for (const evidence of ["original six-person team", "Independent 2026 extensions", "SciFact, 300 queries", "0.075", "Illustrated retrieval workflow", "not a large-corpus or live-model benchmark", "0.3637", "0.3207", "0.058 to 0.671", "16 measured requests per level"]) {
+for (const evidence of ["original six-person team", "Independent 2026 extensions", "SciFact, 300 queries", "0.075", "recorded from the live demo on 2026-12-16", "not a large-corpus benchmark", "0.3637", "0.3207", "0.058 to 0.671", "16 measured requests per level"]) {
   assert.ok(metanavit.includes(evidence), `Missing MetaNaviT attribution or result boundary: ${evidence}`);
 }
 assert.ok(metanavit.includes("single-use approval grant"), "MetaNaviT must describe the current approval flow");
