@@ -116,6 +116,15 @@
           },
           {
             "kind": "vs_parent",
+            "label": "Hybrid minus dense",
+            "delta": 0.0179,
+            "lo": -0.0068,
+            "hi": 0.0414,
+            "source": "bench/results/beir_scifact.json#/results/[config=hybrid@bge-small]/delta_vs_parent/ndcg@10",
+            "word": "covers zero"
+          },
+          {
+            "kind": "vs_parent",
             "label": "Reranker over hybrid",
             "delta": 0.0143,
             "lo": -0.0104,
@@ -205,7 +214,7 @@
     ]
   },
   "whatLost": {
-    "rule": "Each study's primary comparisons (43 intervals): the technique minus its declared parent, with a 95% paired percentile bootstrap interval. LLM query processing is shown in its placement without a reranker, on SciFact and FiQA. The distilled reranker is shown at the one of its six settings picked after the results: the most datasets above zero, then the least negative worst result.",
+    "rule": "Selected primary comparisons of eight studies (47 intervals): the technique minus its declared parent, with a 95% paired percentile bootstrap interval. The selection, named on each study in the chart: LLM query processing is drawn for qwen3.5:27b without a reranker, on the fixture held-out half, SciFact and FiQA (its placements with the reranker and the gemma4:26b replication are not drawn). The distilled reranker is drawn at the best of the six cells under the CPU budget (three distilled students and three stock MiniLM rerankers), picked after the results: the most datasets above zero, then the least negative worst result. The prompted LLM reranker is drawn for listwise qwen3.5:27b against the two cross-encoders (not against no reranker, and not the gpt-oss:120b and pointwise arms). Hierarchical summaries are drawn against hybrid search on the target questions (not against their controls or on the no-harm checks). The agent loop is drawn without its replication on the variant corpora. The fine-tuned embedder, ColBERT and long-context studies are drawn in full.",
     "words": "Words are the ones stored in each results file (above zero / covers zero / below zero, or win / tie / loss).",
     "panels": [
       {
@@ -224,6 +233,19 @@
                 "bar_outcome": "does not pass (declared bar: above zero on SciFact AND FiQA, not below zero on the fixture held-out half)",
                 "bar_outcome_source": "README.md:2359",
                 "legs": [
+                  {
+                    "dataset": "Fixture",
+                    "dataset_full": "fixture v1, held-out half",
+                    "scope": "held_out",
+                    "n": 68,
+                    "delta": 0.0024,
+                    "lo": -0.0281,
+                    "hi": 0.0329,
+                    "word": "covers zero",
+                    "source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/1/ndcg@10",
+                    "word_source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/1/verdict",
+                    "n_source": "bench/results/llm_query_arms.json#/scopes/held_out/n"
+                  },
                   {
                     "dataset": "SciFact",
                     "dataset_full": "BEIR SciFact",
@@ -260,6 +282,19 @@
                 "bar_outcome_source": "README.md:2362",
                 "legs": [
                   {
+                    "dataset": "Fixture",
+                    "dataset_full": "fixture v1, held-out half",
+                    "scope": "held_out",
+                    "n": 68,
+                    "delta": -0.0648,
+                    "lo": -0.1134,
+                    "hi": -0.0139,
+                    "word": "below zero",
+                    "source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/4/ndcg@10",
+                    "word_source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/4/verdict",
+                    "n_source": "bench/results/llm_query_arms.json#/scopes/held_out/n"
+                  },
+                  {
                     "dataset": "SciFact",
                     "dataset_full": "BEIR SciFact",
                     "scope": "test",
@@ -294,6 +329,19 @@
                 "bar_outcome": "does not pass (declared bar: above zero on SciFact AND FiQA, not below zero on the fixture held-out half)",
                 "bar_outcome_source": "README.md:2364",
                 "legs": [
+                  {
+                    "dataset": "Fixture",
+                    "dataset_full": "fixture v1, held-out half",
+                    "scope": "held_out",
+                    "n": 68,
+                    "delta": -0.0484,
+                    "lo": -0.0826,
+                    "hi": -0.0177,
+                    "word": "below zero",
+                    "source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/6/ndcg@10",
+                    "word_source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/6/verdict",
+                    "n_source": "bench/results/llm_query_arms.json#/scopes/held_out/n"
+                  },
                   {
                     "dataset": "SciFact",
                     "dataset_full": "BEIR SciFact",
@@ -330,6 +378,19 @@
                 "bar_outcome_source": "README.md:2367",
                 "legs": [
                   {
+                    "dataset": "Fixture",
+                    "dataset_full": "fixture v1, held-out half",
+                    "scope": "held_out",
+                    "n": 68,
+                    "delta": 0.0055,
+                    "lo": -0.0561,
+                    "hi": 0.0582,
+                    "word": "covers zero",
+                    "source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/9/ndcg@10",
+                    "word_source": "bench/results/llm_query_arms.json#/scopes/held_out/comparisons/9/verdict",
+                    "n_source": "bench/results/llm_query_arms.json#/scopes/held_out/n"
+                  },
+                  {
                     "dataset": "SciFact",
                     "dataset_full": "BEIR SciFact",
                     "scope": "test",
@@ -357,7 +418,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "note": "Drawn: qwen3.5:27b without a reranker. Not drawn: its placements with the reranker and the gemma4:26b replication."
           },
           {
             "id": "m48",
@@ -616,7 +678,7 @@
           {
             "id": "m51",
             "name": "Distilled MiniLM-L12 reranker vs no reranker",
-            "outcome": "not shown at this n",
+            "outcome": "not demonstrated at this n",
             "arms": [
               {
                 "label": null,
@@ -667,7 +729,7 @@
                 ]
               }
             ],
-            "note": "Top 5 at 256 tokens: the best of six cells, picked after the results. Its synthetic training queries came from documents relevant to every fixture question and to some SciFact and FiQA queries; it never saw a test query or label."
+            "note": "Top 5 at 256 tokens: the best of the six cells under the CPU budget (three distilled students and three stock MiniLM rerankers, which all lost on SciFact), picked after the results. Its synthetic training queries came from documents relevant to every fixture question and to some SciFact and FiQA queries; it never saw a test query or label."
           },
           {
             "id": "m52",
@@ -770,7 +832,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "note": "Drawn: listwise qwen3.5:27b against the two cross-encoders. Not drawn: its rows against no reranker, and the gpt-oss:120b and pointwise arms."
           },
           {
             "id": "m54r",
@@ -847,7 +910,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "note": "Drawn: each arm against hybrid search on the target questions. Not drawn: the cells against each arm's control and the no-harm checks."
           }
         ]
       },
@@ -882,7 +946,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "note": "Drawn: the declared primary. Not drawn: its replication on the variant corpora (covers zero)."
           },
           {
             "id": "m53",
@@ -1017,7 +1082,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "note": "Drawn: each arm against hybrid search on the target questions. Not drawn: the cells against each arm's control and the no-harm checks."
           }
         ]
       }

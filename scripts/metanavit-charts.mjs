@@ -1,12 +1,16 @@
 // Draws the three MetaNaviT case-study charts from src/data/metanavit-results.json:
 //   public/media/metanavit/charts/retrieval.svg   nDCG@10 by pipeline stage on three datasets
-//   public/media/metanavit/charts/what-lost.svg   every primary comparison against its parent (forest plot)
+//   public/media/metanavit/charts/what-lost.svg   selected primary comparisons against their parents (forest plot)
 //   public/media/metanavit/charts/deployment.svg  the live demo on AWS and its deploy path
+// Each is drawn twice: 720 units wide for the page column, and 540 wide (the *-narrow.svg files) for phones, where
+// the page switches to it with <picture>. At 540 the smallest text (20 units) renders at about 12 px or more on a
+// 360 px screen.
 //
 // Run after `npm ci`: node scripts/metanavit-charts.mjs
 // No dependencies. The SVGs are shown through <img>, which cannot reach the page's fonts, so the site's own
 // Instrument Sans and Fragment Mono (already installed by fontsource) are embedded as data URIs, and their
-// advance widths are read here so labels can be measured and wrapped. The output is deterministic.
+// advance widths are read here so labels can be measured and wrapped. The script throws if a label runs past the
+// margins or collides with another on the same line. The output is deterministic.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,8 +35,10 @@ const C = {
   blue1: "#aebbe6",
   blue2: "#6a80cf",
 };
-const W = 720;
+const WIDE = 720;
+const NARROW = 540;
 const PAD = 28;
+const MIN_TEXT = 20; // smallest font size in user units
 
 // ---------------------------------------------------------------------------------------------- fonts
 const FONT_FILES = {
@@ -159,7 +165,14 @@ function wrap(s, maxWidth, size, font = "sans", weight = 400) {
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const n2 = (v) => Number(v.toFixed(2)).toString();
 
+// Every label of the chart being drawn, so it can be checked against the margins and its neighbours.
+let placed = [];
+
 function text(x, y, s, { size = 24, font = "sans", weight = 400, fill = C.text, anchor = "start" } = {}) {
+  if (size < MIN_TEXT) throw new Error(`"${s}" is ${size} units, under the ${MIN_TEXT}-unit floor`);
+  const w = measure(s, size, font, weight);
+  const x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
+  placed.push({ x0, x1: x0 + w, y, size, s });
   const a = [`class="${font === "mono" ? "m" : "s"}"`, `x="${n2(x)}"`, `y="${n2(y)}"`, `font-size="${size}"`];
   if (weight !== 400) a.push(`font-weight="${weight}"`);
   if (fill !== C.text) a.push(`fill="${fill}"`);
@@ -169,24 +182,55 @@ function text(x, y, s, { size = 24, font = "sans", weight = 400, fill = C.text, 
 
 /** Wrapped text block; returns [svg, height used]. `lh` is the line height in user units. */
 function para(x, y, s, maxWidth, opts = {}) {
-  const { size = 24, lh = Math.round(size * 1.35) } = opts;
-  const lines = wrap(s, maxWidth, size, opts.font, opts.weight);
+  const { size = 24, lh = Math.round(size * 1.35), balance = false } = opts;
+  let lines = wrap(s, maxWidth, size, opts.font, opts.weight);
+  // balance: the narrowest width that keeps the same number of lines, so a title does not leave one word alone
+  for (let w = maxWidth; balance && lines.length > 1 && w > maxWidth / 2; w -= 4) {
+    const next = wrap(s, w, size, opts.font, opts.weight);
+    if (next.length > lines.length) break;
+    lines = next;
+  }
   return [lines.map((l, i) => text(x, y + i * lh, l, opts)).join(""), lines.length * lh];
 }
 
 const line = (x1, y1, x2, y2, stroke, width = 1, extra = "") =>
   `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="${stroke}" stroke-width="${width}"${extra}/>`;
 
-function svg(height, title, desc, body) {
+/** Throws if a label of the chart just drawn leaves the margins or overlaps another label on its line. */
+function checkPlaced(name, W) {
+  for (const t of placed) {
+    if (t.x0 < PAD - 0.5 || t.x1 > W - PAD + 0.5) throw new Error(`${name}: "${t.s}" spans ${n2(t.x0)}–${n2(t.x1)}, outside ${PAD}–${W - PAD}`);
+  }
+  for (let i = 0; i < placed.length; i++) {
+    for (let j = i + 1; j < placed.length; j++) {
+      const a = placed[i];
+      const b = placed[j];
+      if (Math.abs(a.y - b.y) < 0.85 * Math.max(a.size, b.size) && a.x0 < b.x1 + 4 && b.x0 < a.x1 + 4) {
+        throw new Error(`${name}: "${a.s}" and "${b.s}" overlap`);
+      }
+    }
+  }
+  placed = [];
+}
+
+/** Labels for every k-th gridline, k the smallest step at which the widest label clears its neighbours; zero is
+ *  always labelled. */
+function labelEvery(ticks, px, fmt, size) {
+  const widest = Math.max(...ticks.map((v) => measure(fmt(v), size, "mono")));
+  const k = Math.max(1, Math.ceil((widest + 12) / px));
+  return (v, step) => Math.abs(Math.round(v / (step * k)) - v / (step * k)) < 1e-6;
+}
+
+function svg(W, height, title, desc, body) {
   const style = [
     `@font-face{font-family:"Instrument Sans Variable";font-style:normal;font-weight:400 700;src:url(data:font/woff2;base64,${fonts.sans.b64}) format("woff2")}`,
     `@font-face{font-family:"Fragment Mono";font-style:normal;font-weight:400;src:url(data:font/woff2;base64,${fonts.mono.b64}) format("woff2")}`,
     `.s{font-family:"Instrument Sans Variable",system-ui,-apple-system,"Segoe UI",sans-serif}`,
     `.m{font-family:"Fragment Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}`,
-    `text{fill:${C.text}}`,
   ].join("");
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(height)}" role="img" aria-labelledby="t d">`,
+    // the default text colour is inherited from the root; a fill= on a label overrides it
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(height)}" fill="${C.text}" role="img" aria-labelledby="t d">`,
     `<title id="t">${esc(title)}</title>`,
     `<desc id="d">${esc(desc)}</desc>`,
     `<style>${style}</style>`,
@@ -200,7 +244,8 @@ function svg(height, title, desc, body) {
 const minus = (s) => s.replace(/^-/, "−");
 const f3 = (v) => minus(v.toFixed(3));
 const s3 = (v) => (v > 0 ? "+" : "") + f3(v);
-const ci3 = (c) => `${s3(c.delta)} [${s3(c.lo)}, ${s3(c.hi)}]`;
+const NB = "\u00a0"; // no-break space: wrap() splits on plain spaces only
+const ci3 = (c) => `${s3(c.delta)} [${s3(c.lo)},${NB}${s3(c.hi)}]`;
 const tick = (v, step) => {
   if (Math.abs(v) < 1e-9) return "0";
   const s = v.toFixed(step < 0.1 ? 2 : 1);
@@ -224,13 +269,27 @@ function whisker(xa, xb, cy, color, cap = 7) {
 // ---------------------------------------------------------------------------------------------- retrieval.svg
 const WORD_PHRASE = { "above zero": "above zero", "covers zero": "a tie (covers zero)", "below zero": "a loss (below zero)" };
 
-function retrievalChart(r) {
+/** A dataset or panel header: a bold title on the left and a mono note on the right, or the note on its own line
+ *  when both do not fit. Returns [svg, height used below the baseline]. */
+function header(W, y, title, note, { size = 24, noteSize = 20 } = {}) {
+  const fits = measure(title, size, "sans", 600) + measure(note, noteSize, "mono") + 20 <= W - 2 * PAD;
+  if (fits) return [text(PAD, y, title, { size, weight: 600 }) + text(W - PAD, y, note, { size: noteSize, font: "mono", fill: C.dim, anchor: "end" }), 0];
+  return [text(PAD, y, title, { size, weight: 600 }) + text(PAD, y + 28, note, { size: noteSize, font: "mono", fill: C.dim }), 28];
+}
+
+function retrievalChart(r, W) {
   const fills = [C.bm25, C.blue1, C.blue2, C.blue];
-  const labelSize = 23;
+  const labelSize = W < WIDE ? 21 : 23;
   const labelW = Math.max(...r.datasets.flatMap((d) => d.rows.map((row) => measure(row.label, labelSize)))) + 16;
   const x0 = PAD + labelW;
   const x1 = W - PAD - 92; // room for the value label after the interval
   const sx = (v) => x0 + v * (x1 - x0);
+  // gridlines every 0.2, or every 0.25 when 0.2 is too tight to label; labels on as many as fit
+  const fmt = (v) => (v === 0 ? "0" : v.toFixed(Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? 1 : 2));
+  const gridStep = 0.2 * (x1 - x0) >= measure("0.8", MIN_TEXT, "mono") + 12 ? 0.2 : 0.25;
+  const grid = [];
+  for (let v = 0; v <= 1 + 1e-9; v += gridStep) grid.push(Math.round(v * 100) / 100);
+  const labelled = labelEvery(grid, gridStep * (x1 - x0), fmt, MIN_TEXT);
   const rowH = 38;
   const parts = [];
   let y = PAD + 30;
@@ -243,11 +302,12 @@ function retrievalChart(r) {
     y += 22;
     parts.push(line(PAD, y, W - PAD, y, C.hairline, 1));
     y += 36;
-    parts.push(text(PAD, y, d.title, { size: 24, weight: 600 }) + text(W - PAD, y, `${d.n} ${d.unit}`, { size: 20, font: "mono", fill: C.dim, anchor: "end" }));
-    y += 12;
+    [p, h] = header(W, y, d.title, `${d.n} ${d.unit}`);
+    parts.push(p);
+    y += h + 12;
     const top = y;
     const bottom = top + d.rows.length * rowH;
-    for (let i = 0; i <= 5; i++) parts.push(line(sx(i / 5), top, sx(i / 5), bottom, i === 0 ? C.dim : C.hairline, 1));
+    for (const v of grid) parts.push(line(sx(v), top, sx(v), bottom, v === 0 ? C.dim : C.hairline, 1));
     d.rows.forEach((row, i) => {
       const cy = top + rowH * i + rowH / 2;
       parts.push(text(PAD, cy + 8, row.label, { size: labelSize }));
@@ -256,7 +316,7 @@ function retrievalChart(r) {
       parts.push(text(Math.max(sx(row.hi), sx(row.mean)) + 10, cy + 8, row.mean.toFixed(4), { size: 21, font: "mono" }));
     });
     y = bottom + 22;
-    for (let i = 0; i <= 5; i++) parts.push(text(sx(i / 5), y, i === 0 ? "0" : (i / 5).toFixed(1), { size: 20, font: "mono", fill: C.dim, anchor: "middle" }));
+    for (const v of grid) if (labelled(v, gridStep)) parts.push(text(sx(v), y, fmt(v), { size: MIN_TEXT, font: "mono", fill: C.dim, anchor: "middle" }));
     y += 6;
     for (const c of d.callouts) {
       const s = c.kind === "published"
@@ -280,9 +340,10 @@ function retrievalChart(r) {
   y += h + 22;
   const title = "MetaNaviT retrieval quality: nDCG@10 for BM25, dense, hybrid and hybrid plus reranker on three datasets";
   const desc = r.datasets
-    .map((d) => `${d.title}, ${d.n} ${d.unit}: ` + d.rows.map((row) => `${row.label} ${row.mean.toFixed(4)} [${row.lo.toFixed(4)}, ${row.hi.toFixed(4)}]`).join("; ") + ".")
+    .map((d) => `${d.title}, ${d.n} ${d.unit}: ` + d.rows.map((row) => `${row.label} ${row.mean.toFixed(4)} [${row.lo.toFixed(4)}, ${row.hi.toFixed(4)}]`).join("; ") + ". " +
+      d.callouts.map((c) => (c.kind === "published" ? `${c.label}: ${c.ours.toFixed(4)} vs ${c.published.toFixed(4)}` : `${c.label}: ${ci3(c)}, ${WORD_PHRASE[c.word]}`)).join(". ") + ".")
     .join(" ");
-  return svg(y, title, desc, parts.join("\n"));
+  return svg(W, y, title, desc, parts.join("\n"));
 }
 
 // ---------------------------------------------------------------------------------------------- what-lost.svg
@@ -296,9 +357,9 @@ function niceDomain(legs) {
   return { lo: Math.floor((lo - 1e-9) / pad) * pad, hi: Math.ceil((hi + 1e-9) / pad) * pad, step };
 }
 
-function whatLostChart(wl) {
-  const tagSize = 22;
-  const wordSize = 22;
+function whatLostChart(wl, W) {
+  const tagSize = W < WIDE ? MIN_TEXT : 22;
+  const wordSize = tagSize;
   const allLegs = wl.panels.flatMap((p) => p.families.flatMap((f) => f.arms.flatMap((a) => a.legs)));
   const tagOf = (l) => `${l.dataset} ${l.n}`;
   const tagW = Math.max(...allLegs.map((l) => measure(tagOf(l), tagSize, "mono"))) + 14;
@@ -309,9 +370,10 @@ function whatLostChart(wl) {
   const grids = [];
   const parts = [];
   let y = PAD + 30;
-  parts.push(text(PAD, y, "What did not beat its baseline", { size: 30, weight: 600 }));
-  y += 34;
-  let [p, h] = para(PAD, y, `Each study's primary comparisons: technique minus its parent, ${data.interval} interval. Right of zero is better. Words are the ones stored in the results files.`, W - 2 * PAD, { size: 21, fill: C.dim, lh: 28 });
+  let [p, h] = para(PAD, y, "Techniques that did not pass their declared bar", W - 2 * PAD, { size: 30, weight: 600, lh: 36, balance: true });
+  parts.push(p);
+  y += h - 2;
+  [p, h] = para(PAD, y, `Selected primary comparisons of eight studies: technique minus its parent, ${data.interval} interval. Right of zero is better. Words are the ones stored in the results files. What each study leaves out is named under it.`, W - 2 * PAD, { size: 21, fill: C.dim, lh: 28 });
   parts.push(p);
   y += h - 8;
   const legend = [["above zero / win", C.blue], ["covers zero / tie", C.dim], ["below zero / loss", C.red]];
@@ -333,13 +395,21 @@ function whatLostChart(wl) {
     const dom = niceDomain(legs);
     const sx = (v) => x0 + ((v - dom.lo) / (dom.hi - dom.lo)) * (x1 - x0);
     y += 18;
-    parts.push(`<rect x="${PAD - 10}" y="${y}" width="${W - 2 * PAD + 20}" height="40" rx="4" fill="${C.surface}"/>`);
-    parts.push(text(PAD, y + 28, panel.title, { size: 24, weight: 600 }) + text(W - PAD, y + 28, panel.metric, { size: 21, font: "mono", fill: C.dim, anchor: "end" }));
-    y += 40;
+    const fits = measure(panel.title, 24, "sans", 600) + measure(panel.metric, 21, "mono") + 20 <= W - 2 * PAD;
+    const bandH = fits ? 40 : 68;
+    parts.push(`<rect x="${PAD - 10}" y="${y}" width="${W - 2 * PAD + 20}" height="${bandH}" rx="4" fill="${C.surface}"/>`);
+    parts.push(text(PAD, y + 28, panel.title, { size: 24, weight: 600 }));
+    parts.push(fits
+      ? text(W - PAD, y + 28, panel.metric, { size: 21, font: "mono", fill: C.dim, anchor: "end" })
+      : text(PAD, y + 56, panel.metric, { size: 21, font: "mono", fill: C.dim }));
+    y += bandH;
     const ticks = [];
     for (let v = Math.ceil((dom.lo - 1e-9) / dom.step) * dom.step; v <= dom.hi + 1e-9; v += dom.step) ticks.push(Math.round(v * 100) / 100);
+    const fmt = (v) => tick(v, dom.step);
+    const labelled = labelEvery(ticks, sx(dom.step) - sx(0), fmt, MIN_TEXT);
+    const tickRow = (ty) => ticks.filter((v) => labelled(v, dom.step)).map((v) => text(sx(v), ty, fmt(v), { size: MIN_TEXT, font: "mono", fill: C.dim, anchor: "middle" })).join("");
     y += 26;
-    for (const v of ticks) parts.push(text(sx(v), y, tick(v, dom.step), { size: 20, font: "mono", fill: C.dim, anchor: "middle" }));
+    parts.push(tickRow(y));
     const panelTop = y;
     y += 6;
     const gridSeg = (top, bottom) =>
@@ -359,8 +429,9 @@ function whatLostChart(wl) {
         [p, h] = para(PAD, y + 22, fam.name, W - 2 * PAD, { size: nameSize, weight: 600, lh: 30 });
         parts.push(p);
         y += h;
-        parts.push(text(PAD, y + 20, fam.outcome, { size: outSize, weight: 600, fill: C.dim }));
-        y += 28;
+        [p, h] = para(PAD, y + 20, fam.outcome, W - 2 * PAD, { size: outSize, weight: 600, fill: C.dim, lh: 28 });
+        parts.push(p);
+        y += h;
       }
       if (fam.note) {
         [p, h] = para(PAD, y + 22, fam.note, W - 2 * PAD, { size: 21, fill: C.dim, lh: 27 });
@@ -390,21 +461,21 @@ function whatLostChart(wl) {
     // a tall panel repeats its scale at the bottom
     if (y - panelTop > 600) {
       y += 24;
-      for (const v of ticks) parts.push(text(sx(v), y, tick(v, dom.step), { size: 20, font: "mono", fill: C.dim, anchor: "middle" }));
+      parts.push(tickRow(y));
     }
     y += 10;
   }
   y += 14;
   parts.push(line(PAD, y, W - PAD, y, C.hairline, 1));
-  const foot = "Fixture: the synthetic benchmark's held-out half, a study's target questions or all 136. Variants: 24 variant corpora. Each panel has its own metric and scale.";
+  const foot = "Fixture: the synthetic benchmark's held-out half, a study's target questions or all 136. Variants: 24 variant corpora. Each panel has its own metric and scale. Every comparison not drawn is in the results files the MetaNaviT README cites.";
   [p, h] = para(PAD, y + 30, foot, W - 2 * PAD, { size: 21, fill: C.dim, lh: 27 });
   parts.push(p);
   y += h + 22;
-  const title = "MetaNaviT: techniques that did not beat their baselines, as paired differences with 95% intervals";
+  const title = "MetaNaviT: techniques that did not pass their declared bars, as selected paired differences against each parent with 95% intervals";
   const desc = wl.panels
-    .map((pl) => `${pl.title} (${pl.metric}). ` + pl.families.map((f) => `${f.name}: ${f.outcome}. ` + f.arms.map((a) => (a.label ? `${a.label}: ` : "") + a.legs.map((l) => `${l.dataset} ${s3(l.delta)} [${s3(l.lo)}, ${s3(l.hi)}] ${l.word}`).join("; ") + ".").join(" ")).join(" "))
+    .map((pl) => `${pl.title} (${pl.metric}). ` + pl.families.map((f) => `${f.name}: ${f.outcome}. ` + (f.note ? `${f.note} ` : "") + f.arms.map((a) => (a.label ? `${a.label}: ` : "") + a.legs.map((l) => `${l.dataset} ${s3(l.delta)} [${s3(l.lo)}, ${s3(l.hi)}] ${l.word}`).join("; ") + ".").join(" ")).join(" "))
     .join(" ");
-  return svg(y, title, desc, [...grids, ...parts].join("\n"));
+  return svg(W, y, title, desc, [...grids, ...parts].join("\n"));
 }
 
 // ---------------------------------------------------------------------------------------------- deployment.svg
@@ -436,7 +507,8 @@ function card(x, y, w, title, body, opts = {}) {
   return [s, h];
 }
 
-function deploymentChart(d) {
+function deploymentChart(d, W) {
+  const narrow = W < WIDE;
   const v = (k) => d[k].value;
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const parts = [];
@@ -448,33 +520,38 @@ function deploymentChart(d) {
   y += h + 2;
 
   // browser -> CloudFront on one row
-  const cfX = PAD + 206;
+  const brW = narrow ? 110 : 122;
+  const cfX = PAD + brW + (narrow ? 76 : 84);
   const cfW = W - PAD - cfX;
   const [cfProbe, cfH] = card(cfX, y, cfW, "CloudFront", cap(v("edge")).replace(", no WAF", ";\nno WAF"));
-  const brW = 122;
   const [brS] = card(PAD, y, brW, "Browser", null, { height: cfH });
   parts.push(brS, cfProbe, arrow(PAD + brW, y + cfH / 2, cfX, y + cfH / 2));
-  parts.push(text((PAD + brW + cfX) / 2, y + cfH / 2 - 12, "HTTPS", { size: 19, font: "mono", fill: C.dim, anchor: "middle" }));
+  parts.push(text((PAD + brW + cfX) / 2, y + cfH / 2 - 12, "HTTPS", { size: MIN_TEXT, font: "mono", fill: C.dim, anchor: "middle" }));
   y += cfH;
   const cfMid = cfX + cfW / 2;
   parts.push(arrow(cfMid, y, cfMid, y + 62));
-  parts.push(text(cfMid - 14, y + 26, "HTTP :80 + secret", { size: 20, font: "mono", fill: C.dim, anchor: "end" }));
-  parts.push(text(cfMid - 14, y + 50, "X-Origin-Verify header", { size: 20, font: "mono", fill: C.dim, anchor: "end" }));
+  parts.push(text(cfMid - 14, y + 26, "HTTP :80 + secret", { size: MIN_TEXT, font: "mono", fill: C.dim, anchor: "end" }));
+  parts.push(text(cfMid - 14, y + 50, "X-Origin-Verify header", { size: MIN_TEXT, font: "mono", fill: C.dim, anchor: "end" }));
   y += 64;
 
-  // the host, with what it talks to on the right
-  const hostW = 452;
-  const sideX = PAD + hostW + 18;
-  const sideW = W - PAD - sideX;
+  // The host. Wide: what it talks to sits in a column on its right. Narrow: those boxes sit in a row under it. Either
+  // way a lane on the far right stays clear for the deploy arrow, which enters at the host's header row.
+  const hostW = narrow ? W - 2 * PAD - 44 : 452;
+  const hostR = PAD + hostW;
+  const laneX = narrow ? hostR + 24 : W - PAD / 2;
   const hostTop = y;
   const hx = PAD + 14;
   const hw = hostW - 28;
   const parts2 = [];
-  parts2.push(text(PAD + 14, hostTop + 32, `EC2 ${v("instance")} (${v("host_gib")} GiB), Docker Compose`, { size: 22, weight: 600 }));
-  [p, h] = para(PAD + 14, hostTop + 60, `Admits CloudFront only; ${v("host_hardening")}.`, hostW - 28, { size: 20, fill: C.dim, lh: 26 });
+  [p, h] = para(PAD + 14, hostTop + 32, `EC2 ${v("instance")} (${v("host_gib")}${NB}GiB), Docker Compose`, hostW - 28, { size: 22, weight: 600, lh: 28 });
   parts2.push(p);
-  let iy = hostTop + 40 + h + 4;
-  const [apiS, apiH] = card(hx, iy, hw, "FastAPI", `Image pinned by digest. Hybrid search without the reranker: measured off the host on two CPU threads, it peaked at ${v("reranker_peak_mib").toLocaleString("en-US")} MiB and took ${Math.round(v("rerank_seconds"))} s for one query (budget ${v("retrieve_budget_s")} s).`);
+  const headerY = hostTop + 24; // the deploy arrow's way in
+  let iy = hostTop + 32 + h - 2;
+  [p, h] = para(PAD + 14, iy, `Admits CloudFront only; ${v("host_hardening")}.`, hostW - 28, { size: 20, fill: C.dim, lh: 26 });
+  parts2.push(p);
+  iy += h - 16;
+  const apiBody = `Image pinned by digest. Serves hybrid search without the reranker. With the reranker loaded (measured off the host on two CPU threads), the API peaked at ${v("reranker_peak_mib").toLocaleString("en-US")}${NB}MiB and scoring one query took ${Math.round(v("rerank_seconds"))}${NB}s (budget ${v("retrieve_budget_s")}${NB}s).`;
+  const [apiS, apiH] = card(hx, iy, hw, "FastAPI", apiBody);
   const apiY = iy;
   iy += apiH + 30;
   const [pgS, pgH] = card(hx, iy, hw, "PostgreSQL 16 + pgvector", `One SQL statement: HNSW dense search (${v("embedder")}) and full text (ts_rank_cd, not BM25), fused by reciprocal rank fusion.`);
@@ -490,24 +567,46 @@ function deploymentChart(d) {
   parts.push(arrow(hx + hw / 2, apiY + apiH, hx + hw / 2, pgY));
   const mx = PAD + 7;
   parts.push(line(hx, apiY + apiH - 18, mx, apiY + apiH - 18, C.text, 2) + line(mx, apiY + apiH - 18, mx, rdY + 26, C.text, 2) + arrow(mx, rdY + 26, hx, rdY + 26));
-  // outside the host
-  const [clS, clH] = card(sideX, apiY, sideW, "Claude API", "Off until an Anthropic key is stored", { dash: true, stroke: C.dim });
-  parts.push(clS, arrow(hx + hw, apiY + 26, sideX, apiY + 26, { color: C.dim, dash: true }));
-  const [psS] = card(sideX, apiY + clH + 22, sideW, "Parameter Store", `${cap(v("parameter_store"))}`, { stroke: C.dim });
-  parts.push(psS);
   y = hostTop + hostH;
+  // outside the host
+  const claude = ["Claude API", "Off until an Anthropic key is stored", { dash: true, stroke: C.dim }];
+  const store = ["Parameter Store", `${cap(v("parameter_store"))}`, { stroke: C.dim }];
+  if (!narrow) {
+    const sideX = hostR + 18;
+    const sideW = laneX - 14 - sideX;
+    const [clS, clH] = card(sideX, apiY, sideW, ...claude);
+    parts.push(clS, arrow(hx + hw, apiY + 26, sideX, apiY + 26, { color: C.dim, dash: true }));
+    const [psS] = card(sideX, apiY + clH + 22, sideW, ...store);
+    parts.push(psS);
+  } else {
+    // a row under the host: Parameter Store left, Claude API right, reached along the host's right margin
+    const gap = 18;
+    const halfW = (hostW - gap) / 2;
+    const sy = y + 34;
+    const mark = placed.length; // the two probes below only measure; their labels are drawn again at full height
+    const [, psH0] = card(PAD, sy, halfW, ...store);
+    const [, clH0] = card(PAD + halfW + gap, sy, halfW, ...claude);
+    placed.length = mark;
+    const rowH = Math.max(psH0, clH0);
+    const [psS] = card(PAD, sy, halfW, store[0], store[1], { ...store[2], height: rowH });
+    const [clS] = card(PAD + halfW + gap, sy, halfW, claude[0], claude[1], { ...claude[2], height: rowH });
+    const rx = hostR - 7;
+    parts.push(psS, clS);
+    parts.push(line(hx + hw, apiY + 26, rx, apiY + 26, C.dim, 2, ' stroke-dasharray="7 5"') + arrow(rx, apiY + 26, rx, sy, { color: C.dim, dash: true }));
+    y = sy + rowH;
+  }
 
-  // deploy path: a numbered list joined by a rule, ending at the host
+  // deploy path: a numbered list joined by a rule, with step 4 reaching the host through the right-hand lane
   y += 40;
   parts.push(text(PAD, y, "Deploy", { size: 24, weight: 600 }));
-  [p, h] = para(PAD + 100, y, "GitHub Actions, one approval per deploy", W - 2 * PAD - 100, { size: 20, fill: C.dim });
+  [p, h] = para(PAD + 100, y, "GitHub Actions, one approval per deploy", laneX - 14 - (PAD + 100), { size: 20, fill: C.dim, lh: 26 });
   parts.push(p);
-  y += 12;
+  y += h - 14;
   const steps = [
     ["CI passes on main", `${v("required_checks")} required checks`],
     ["Owner approves the production job", "the workflow waits for it"],
     ["OIDC assumes a deploy role", "short-lived credentials, no stored AWS keys"],
-    ["SSM Run Command runs deploy.sh", "with the image digest; no SSH"],
+    ["SSM Run Command runs deploy.sh on the host", "with the image digest; no SSH"],
     ["Smoke test of the public URL", "page, health, search, answer"],
   ];
   const listW = hostW - 48;
@@ -522,17 +621,16 @@ function deploymentChart(d) {
   const cxStep = PAD + 14;
   parts.push(line(cxStep, rows[0].y + 22, cxStep, rows.at(-1).y + 22, C.blue, 2));
   rows.forEach((r, i) => {
-    parts.push(`<circle cx="${cxStep}" cy="${n2(r.y + 22)}" r="13" fill="${C.blue}"/>` + text(cxStep, r.y + 28, String(i + 1), { size: 18, font: "mono", fill: C.bg, anchor: "middle" }));
+    parts.push(`<circle cx="${cxStep}" cy="${n2(r.y + 22)}" r="14" fill="${C.blue}"/>` + text(cxStep, r.y + 29, String(i + 1), { size: MIN_TEXT, font: "mono", fill: C.bg, anchor: "middle" }));
     r.t.forEach((l, j) => parts.push(text(PAD + 40, r.y + 29 + j * 26, l, { size: 21, weight: 600 })));
     r.b.forEach((l, j) => parts.push(text(PAD + 40, r.y + 29 + r.t.length * 26 + j * 25, l, { size: 20, fill: C.dim })));
   });
-  // step 4 reaches into the host, at the Redis row, below the boxes on the right
   const r4 = rows[3];
-  const ax = sideX + sideW / 2;
-  const entryY = rdY + rdH / 2;
-  parts.push(line(PAD + 40 + listW, r4.y + 22, ax, r4.y + 22, C.blue, 2) + line(ax, r4.y + 22, ax, entryY, C.blue, 2) +
-    arrow(ax, entryY, PAD + hostW, entryY, { color: C.blue }));
-  parts.push(text(ax + 8, (r4.y + 22 + entryY) / 2, "deploy", { size: 19, font: "mono", fill: C.blue }));
+  const r4y = r4.y + 22;
+  parts.push(line(PAD + 40 + listW, r4y, laneX, r4y, C.blue, 2) + line(laneX, r4y, laneX, headerY, C.blue, 2) +
+    arrow(laneX, headerY, hostR, headerY, { color: C.blue }));
+  // the label sits on the arrow's way in, in the clear space beside the host's header row (wide layout only)
+  if (!narrow) parts.push(text(hostR + 14, headerY - 10, "deploy", { size: MIN_TEXT, font: "mono", fill: C.blue }));
   y += 10;
 
   // known gaps
@@ -553,19 +651,25 @@ function deploymentChart(d) {
   y += h + 22;
 
   const title = "MetaNaviT live demo on AWS: CloudFront, one EC2 host with FastAPI, PostgreSQL with pgvector and Redis, and an approval-gated GitHub Actions deploy";
-  const desc = `A browser reaches CloudFront over HTTPS (${v("edge")}). CloudFront forwards to one EC2 ${v("instance")} host over HTTP with a secret origin header; the host admits CloudFront only and has ${v("host_hardening")}. Docker Compose runs FastAPI (no reranker), PostgreSQL 16 with pgvector (dense search plus ts_rank_cd full text, fused by RRF) and Redis (${v("redis_role")}). The Claude API is off until a key is stored. Deploys: CI passes, the owner approves, GitHub Actions assumes a deploy role through OIDC and runs deploy.sh with the image digest through SSM Run Command, then smoke-tests the public URL. Known gaps: ${v("gaps").join("; ")}. ${v("per_month")} a month at list price.`;
-  return svg(y, title, desc, parts.join("\n"));
+  const desc = `A browser reaches CloudFront over HTTPS (${v("edge")}). CloudFront forwards to one EC2 ${v("instance")} host over HTTP with a secret origin header; the host admits CloudFront only and has ${v("host_hardening")}. Docker Compose runs FastAPI (hybrid search without the reranker; with it loaded, measured off the host on two CPU threads, the API peaked at ${v("reranker_peak_mib").toLocaleString("en-US")} MiB and scoring one query took ${Math.round(v("rerank_seconds"))} s against a ${v("retrieve_budget_s")} s budget), PostgreSQL 16 with pgvector (dense search plus ts_rank_cd full text, fused by RRF) and Redis (${v("redis_role")}). The Claude API is off until a key is stored. Deploys: CI passes, the owner approves, GitHub Actions assumes a deploy role through OIDC and runs deploy.sh on the host with the image digest through SSM Run Command, then smoke-tests the public URL. Known gaps: ${v("gaps").join("; ")}. ${v("per_month")} a month at list price.`;
+  return svg(W, y, title, desc, parts.join("\n"));
 }
 
 // ---------------------------------------------------------------------------------------------- write
 mkdirSync(outDir, { recursive: true });
-const charts = {
-  "retrieval.svg": retrievalChart(data.retrieval),
-  "what-lost.svg": whatLostChart(data.whatLost),
-  "deployment.svg": deploymentChart(data.deployment),
+const draw = {
+  retrieval: (W) => retrievalChart(data.retrieval, W),
+  "what-lost": (W) => whatLostChart(data.whatLost, W),
+  deployment: (W) => deploymentChart(data.deployment, W),
 };
-for (const [name, body] of Object.entries(charts)) {
-  writeFileSync(join(outDir, name), body);
-  const vb = body.match(/viewBox="0 0 (\d+) (\d+)"/);
-  console.log(`${name}: viewBox ${vb[1]}x${vb[2]}, ${(body.length / 1024).toFixed(0)} KB`);
+for (const [name, fn] of Object.entries(draw)) {
+  for (const [W, suffix] of [[WIDE, ""], [NARROW, "-narrow"]]) {
+    placed = [];
+    const body = fn(W);
+    const file = `${name}${suffix}.svg`;
+    checkPlaced(file, W);
+    writeFileSync(join(outDir, file), body);
+    const vb = body.match(/viewBox="0 0 (\d+) (\d+)"/);
+    console.log(`${file}: viewBox ${vb[1]}x${vb[2]}, ${(body.length / 1024).toFixed(0)} KB`);
+  }
 }
