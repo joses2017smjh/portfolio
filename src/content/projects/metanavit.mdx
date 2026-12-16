@@ -1,77 +1,191 @@
 ---
-title: "MetaNaviT: Agentic RAG over Research Files"
-summary: Find the current file, trace the evidence, and review proposed changes before an agent applies them.
-problem: Research folders contain active configs, archived drafts, logs, and checkpoints. Finding a plausible
-  answer is easier than identifying the current file and returning traceable evidence.
-approach: Combined BM25 and dense retrieval with reciprocal rank fusion, query routing, staleness filtering,
-  and source tracing. Exposed search and proposed filesystem changes through an MCP interface.
-result: 'SciFact, 300 queries: hybrid retrieval plus reranking improves paired nDCG@10 by 0.075
-  (95% bootstrap CI 0.053–0.101) over BM25. The fp16/cap-512 GPU configuration
-  cuts in-memory benchmark query p50 from 923 to 191 ms with no statistically detected ranking change.'
+title: "MetaNaviT: Hybrid Search and RAG over Research Files"
+summary: Hybrid search and cited answers over research files, benchmarked against BM25 and deployed on AWS.
+problem: Research folders hold near-duplicate configs, archived results and claims spread across files. A
+  plausible answer is easy to produce; returning the current file, with evidence a reader can check, is not.
+  And a retrieval change should count only when it beats a measured baseline.
+approach: 'Hybrid retrieval in one PostgreSQL statement: a pgvector HNSW dense leg (bge-small-en-v1.5) and a
+  full-text leg, fused by reciprocal rank fusion, plus a cross-encoder reranker where memory allows. A router
+  answers exact-path questions and a filter drops superseded file versions. Answers come from the Claude API
+  and are delivered only when they cite a retrieved excerpt. Every change is a paired comparison against its
+  parent on a frozen fixture and on public BEIR sets, and techniques that miss their bar stay in the tables.
+  It runs on AWS behind CloudFront, deployed by an approval-gated GitHub Actions workflow.'
+result: "SciFact, 300 queries: hybrid retrieval plus reranking improves paired nDCG@10 by 0.075
+  (95% CI 0.053–0.101) over BM25, which reproduces Anserini's baseline (0.6767 vs 0.6789); on the
+  136-question fixture, by 0.307. The live AWS demo costs about $20 a month and serves no reranker, which
+  does not fit its 2 GiB host."
 tags:
 - Python
 - FastAPI
 - PostgreSQL
 - pgvector
 - RAG
-- BM25
-- MCP
+- Claude API
+- AWS
+- Terraform
 - Docker
+- MCP
 repo: https://github.com/joses2017smjh/MetaNavT
+demo: https://d26sc4g7hhx8h3.cloudfront.net
 links:
-- label: October retrieval and load results
-  href: https://github.com/joses2017smjh/MetaNavT/tree/main/bench/results/revamp_20261007
-- label: Robotics file-lookup evaluation
-  href: https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/robotics_file_lookup_revalidated_2026-10-07.json
+- label: Key results and how they are measured
+  href: https://github.com/joses2017smjh/MetaNavT#results-and-evaluation
+- label: Results files
+  href: https://github.com/joses2017smjh/MetaNavT/tree/main/bench/results
+- label: AWS deploy runbook
+  href: https://github.com/joses2017smjh/MetaNavT/blob/main/doc/deploy.md
+- label: Approval-grant tests
+  href: https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/trusted_actions_v2.json
 video: /media/metanavit/ask.mp4
 poster: /media/metanavit/ask_poster.jpg
 image: /media/metanavit/workflow.png
 alt: Illustrated retrieval trace selecting the current learning-rate configuration and citing its source.
 figcaption: Illustrated retrieval workflow on demo files. This is not a large-corpus or live-model benchmark.
 sections:
-- heading: Follow the answer back to a file
-  body: The walkthrough starts with conflicting copies of a configuration. Retrieval surfaces the current
-    source and its location; the user can inspect that evidence instead of relying on an unsupported answer.
+- heading: How a query is ranked (illustrated)
+  body: Keyword and dense search each return a ranked list; reciprocal rank fusion merges them, and a
+    reranker can reorder the top. The animation uses demo files to show the idea; the measured results
+    follow.
   figures:
   - image: /media/metanavit/hybrid.mp4
     alt: BM25 and dense result lists combined by reciprocal rank fusion.
     caption: 'Illustrated ranking pipeline: lexical and dense candidates merge through RRF.'
     poster: /media/metanavit/hybrid.jpg
-- heading: Make proposed changes reviewable
-  body: Mutation tools return a plan before application. Current file operations require a signed,
-    single-use approval grant after plan review. SciFact experiments use actual embedding and
-    reranking backends, evaluated separately from the illustrated retrieval traces.
-- heading: Test across different corpora
-  body: 'October 7: on 323 NFCorpus queries, hybrid nDCG@10 is 0.3637 versus BM25 at
-    0.3207; adding the reranker reduces it to 0.3555. On 648 FiQA queries, dense
-    retrieval leads hybrid, 0.3848 versus 0.3645. The best retrieval recipe depends
-    on the corpus.'
-- heading: Retrieve the right experiment file
-  body: 'Adding path context raises Recall@10 from 0.058 to 0.671 on 240 generated
-    robotics questions with disjoint experiment families. This measures source-file
-    retrieval, not answer accuracy. A separate H100 HTTP check records p95 of
-    252/422/1319 ms at concurrency 1/4/16, with only 16 measured requests per level.'
-date: 2026-10-14
+date: 2026-12-16
 order: 4
 featured: false
 track: rag
 card:
-  title: "MetaNaviT: Hybrid Retrieval"
-  summary: "Built search with source tracing and approval-gated file tools."
-  evidence: "Beat keyword-only search on 300 science queries and cut median query time from 923 to 191 ms."
+  title: "MetaNaviT: Hybrid Search and RAG on AWS"
+  summary: "Hybrid search and cited answers over research files, benchmarked and deployed on AWS."
+  evidence: "+0.075 nDCG@10 over BM25 on 300 SciFact queries (CI +0.053 to +0.101); live on AWS for about $20 a month."
   caption: "Illustrated workflow on demo files."
-  tags: ["RAG","pgvector","MCP"]
+  tags: ["RAG","pgvector","AWS"]
 contribution: >-
-  Contributed retrieval and data APIs on the original six-person team. Independent 2026
-  extensions add experiment-file provenance, external retrieval evaluations,
-  service-load measurements, and signed approval grants for file operations.
+  Built the retrieval and data APIs on the original six-person team, a university capstone. Independent 2026
+  extensions, all solo: hybrid search in PostgreSQL, the benchmark harness and BEIR runs, the AWS deployment
+  and CI, cited answers from the Claude API, prompt-injection studies with local models, and MCP file tools
+  gated by signed, single-use approvals.
 ---
 
-## Approval grants under attack
+## Retrieval results
 
-Each approval grant is signed, short-lived, single-use, and bound to one exact
-reviewed change. In deterministic enforcement tests, all **220** malicious
-fixtures across **22** attack families were denied, with the corpus and files
-outside it unchanged, and all **100** benign controls succeeded. These tests
-check the enforcement code, not a model's resistance to prompt injection.
-[Results](https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/trusted_actions.json).
+<figure class="figure">
+  <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04B</span></div>
+  <a href="/media/metanavit/charts/retrieval.svg"><img src="/media/metanavit/charts/retrieval.svg" alt="Bar chart of nDCG@10 with 95% intervals for BM25, dense, hybrid and hybrid plus reranker on the fixture, BEIR SciFact and BEIR FiQA." loading="lazy" decoding="async" width="720" height="1256" /></a>
+  <figcaption>FIG. 04B — Mean nDCG@10 by pipeline stage, from the committed results files. Open the chart for full size.</figcaption>
+</figure>
+
+On the project's synthetic fixture (61 files, 136 questions), hybrid search with the reranker scores
++0.307 nDCG@10 over BM25 (95% CI +0.259 to +0.353); the fixture is small, so the reranker rescores most
+of it. On BEIR SciFact (300 queries) the gain is +0.075, and the reranker's own step over hybrid search
+is a tie. BM25 here scores 0.6767 against Anserini's published 0.6789, so the baseline is reproduced,
+not weakened. On BEIR FiQA (648 queries) dense search alone beats hybrid, 0.3848 versus 0.3645, a recorded
+loss; the reranker lifts it to 0.4254. On 323 NFCorpus queries, in an October run, hybrid scored 0.3637
+versus BM25 at 0.3207, but adding the reranker lowered it to 0.3555. The best recipe depends on the
+corpus.
+
+At scale, the served API indexed all of FiQA in PostgreSQL with pgvector: 57,638 documents in 117,212
+chunks, with the HNSW index keeping 0.944 Recall@50 against an exact scan. Served scores trail the
+in-memory benchmark by 0.062 nDCG@10 (95% CI 0.044 to 0.080), a loss that comes from chunks against whole
+documents and PostgreSQL full text against BM25. For speed, capping reranker inputs at 512 tokens and
+running in fp16 cut the median SciFact query from 896 to 170 ms in the in-memory benchmark on a Quadro
+RTX 8000, with no detected ranking change at either step.
+
+## How it is evaluated
+
+- **Bars declared before the runs.** Each study commits its pass rule, for example "above zero on SciFact
+  and on FiQA", before its first run, and the results are read against that rule.
+- **Paired intervals.** Every comparison is the per-query difference from the configuration it builds on,
+  with a 95% interval from 2,000 bootstrap resamples. A difference counts only when its interval excludes
+  zero.
+- **Losers kept.** Ties and losses stay in the generated tables. CI fails unless the CPU benchmark
+  reproduces the committed baseline, and a check compares every number in the README's prose with the
+  file it cites.
+- **Judges gated.** An LLM judge is used only if it agrees with exact-match labels at Cohen's kappa of at
+  least 0.6: qwen2.5:7b passed at 0.951, and llama3.1:8b, which called every calibration answer correct,
+  failed at 0.0.
+
+## What did not beat the baseline
+
+<figure class="figure">
+  <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04C</span></div>
+  <a href="/media/metanavit/charts/what-lost.svg"><img src="/media/metanavit/charts/what-lost.svg" alt="Forest plot of 43 paired differences with 95% intervals from eight studies, each against its parent, with the word stored for each interval." loading="lazy" decoding="async" width="720" height="3252" /></a>
+  <figcaption>FIG. 04C — Every primary comparison of eight studies, each against its parent. Open the chart for full size.</figcaption>
+</figure>
+
+Each study declared its bar before it ran. No technique passed in full, and one passed in part. The
+first eight are in the chart:
+
+- **LLM query processing** (HyDE, multi-query expansion, decomposition and corrective grading, with
+  qwen3.5:27b): none was above zero on both SciFact and FiQA, and corrective grading cost 0.211 nDCG@10
+  on SciFact.
+- **A fine-tuned embedder** (bge-small adapted with MarginMSE on synthetic queries): no gain on any
+  dataset, and a loss on FiQA (−0.029).
+- **ColBERT late interaction**, as the dense leg or as a reranker, with two models: no claim passed on all
+  three datasets, and colbertv2 was below hybrid search on four of its six.
+- **A small distilled reranker** (MiniLM students of mxbai-rerank-large-v2): the best of six settings,
+  picked after the results, won on the fixture and FiQA but tied on SciFact, so its bar is not shown at
+  this sample size. Its synthetic training queries came from documents relevant to every fixture question
+  and to 78 SciFact and 52 FiQA test queries, so the fixture win is the least clean.
+- **A prompted LLM reranker** (qwen3.5:27b, listwise): better than the served cross-encoder on SciFact and
+  FiQA, not separated from the stronger mxbai-rerank-large-v2, and 19.0 to 51.5 times the served
+  reranker's median time per query.
+- **Hierarchical summaries** (extractive path trees and RAPTOR): 0 of 4 declared chances passed, and
+  RAPTOR made finding the right file worse.
+- **A deep-research agent loop** against single-shot RAG with the same context budget: a tie, +0.000 on
+  34 multi-step questions.
+- **Long context**: the whole fixture in the prompt matched RAG (+0.007, interval covers zero). The
+  fixture is only about 6,481 prompt tokens, so this says nothing about corpora that do not fit.
+- **An RL-trained search policy** against the same model untrained: a tie on exact match (+0.039,
+  interval covers zero, 68 held-out questions).
+
+## Deployment on AWS
+
+<figure class="figure">
+  <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04D</span></div>
+  <a href="/media/metanavit/charts/deployment.svg"><img src="/media/metanavit/charts/deployment.svg" alt="Diagram: browser to CloudFront to one EC2 host running FastAPI, PostgreSQL with pgvector and Redis; Claude API off; GitHub Actions deploys through OIDC and SSM." loading="lazy" decoding="async" width="720" height="1581" /></a>
+  <figcaption>FIG. 04D — The live demo and its deploy path, from the repository's runbook and workflows.</figcaption>
+</figure>
+
+The [live demo](https://d26sc4g7hhx8h3.cloudfront.net) runs on one EC2 t3.small behind CloudFront and
+searches the 61-file synthetic fixture. Docker Compose runs FastAPI, PostgreSQL 16 with pgvector, and
+Redis for per-caller quotas, a daily answer budget and an answer cache. It costs $20.43 a month at list
+price, paid from AWS Free plan credits.
+
+- **No reranker on the host, decided from a measurement.** With the reranker loaded, the API process
+  peaked at 2,720 MiB and took 98 s for one query against a 5 s budget, on a 2 GiB host. Every response
+  says the reranker is not loaded.
+- **Security.** CloudFront adds a secret header that the app checks, and the security group admits only
+  CloudFront. The host has no SSH and no key pair, uses IMDSv2 only, and reads its secrets from Parameter
+  Store.
+- **Approval-gated deploys.** After CI passes its eight required checks, the deploy workflow waits for my
+  approval, assumes a deploy role through OIDC (no stored AWS keys), runs the deploy script with the image
+  digest through SSM Run Command, and smoke-tests the public URL. A rollback is a run with the previous
+  digest.
+- **Limits.** There is no WAF. A deploy takes the API down for a time not yet measured, and the pipeline
+  has run end to end once. Claude answers stay off until an Anthropic key is stored. The host role can read
+  every parameter in the account; a narrower policy is planned.
+
+## Approval-gated agent file changes
+
+Mutation tools return a plan before anything changes. A file operation then needs a signed, single-use
+approval grant, issued after the plan is reviewed. Each grant is short-lived and bound to one exact
+reviewed change. In deterministic enforcement tests, all **220** malicious fixtures across **22** attack
+families were denied, with the corpus and files outside it unchanged, and all **100** benign controls
+succeeded. These tests check the enforcement code, not a model's resistance to prompt injection.
+[Results](https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/trusted_actions_v2.json).
+
+A separate study measures prompt injection with local models. A structured check on the agent's answer
+cut planted values reaching the user from 73% to 23% (qwen2.5:7b; paired difference −0.504, 95% CI
+−0.704 to −0.279, 10 questions). It used local 7-8B models and fixed or narrowly adaptive phrasings, and
+it does not show that any configuration resists prompt injection.
+
+## Finding the right experiment file
+
+Adding path context raises Recall@10 from 0.058 to 0.671 on 240 generated robotics questions with
+disjoint experiment families. This measures source-file retrieval, not answer accuracy
+([results](https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/robotics_file_lookup_revalidated_2026-10-07.json)).
+A separate October HTTP check on an H100 records p95 of 252/422/1319 ms at concurrency 1/4/16, with only
+16 measured requests per level
+([results](https://github.com/joses2017smjh/MetaNavT/tree/main/bench/results/revamp_20261007)).
