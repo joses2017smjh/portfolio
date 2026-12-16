@@ -35,14 +35,14 @@ for (const href of ["#projects", "#ai-software", "#vision-vla", "/resume.pdf"]) 
   assert.ok(hero.includes(`href="${href}"`), `Missing direct hero entry point: ${href}`);
 }
 assert.ok(!rag.includes("/projects/dom-math-transformer") && !rag.includes("/projects/point-cloud-classification"), "RAG projects must remain distinct from coursework");
-assert.ok(section("beyond").includes("/projects/berkeley-humanoid-vr"), "Keep the physical VR control case study accessible from Hardware");
-assert.ok(home.indexOf(humanoid) < home.indexOf(section("beyond")) && home.indexOf(section("beyond")) < home.indexOf(rag), "Physical robotics must follow the humanoid cards before RAG");
+assert.ok(section("hardware").includes("/projects/berkeley-humanoid-vr"), "Keep the physical VR control case study accessible from Hardware");
+assert.ok(home.indexOf(humanoid) < home.indexOf(section("hardware")) && home.indexOf(section("hardware")) < home.indexOf(rag), "Physical robotics must follow the humanoid cards before RAG");
 for (const media of ["/media/humanoid-vr/quest-vr-teleop.mp4", "/media/humanoid/26-fully-built-movement.jpg", "/media/humanoid-vr/supported-leg-motion.mp4"]) {
-  assert.ok(section("beyond").includes(media), `Missing physical robotics media: ${media}`);
+  assert.ok(section("hardware").includes(media), `Missing physical robotics media: ${media}`);
 }
 assert.ok(humanoid.includes("/projects/berkeley-humanoid-vr"), "Physical hardware must be grouped with humanoid simulation");
 assert.ok(home.includes('href="https://www.linkedin.com/in/jose-j-sanchez-gonzalez/">LinkedIn</a>'), "LinkedIn tab must use the current profile URL");
-assert.ok(section("beyond").includes("passthrough is missing from this Quest recording"), "The AR recording limitation must appear beside Figure 9");
+assert.ok(section("hardware").includes("passthrough is missing from this Quest recording"), "The AR recording limitation must appear beside Figure 9");
 const vr = readPage("projects/berkeley-humanoid-vr");
 const vrPanelNames = ["developer-mode.jpg", "sensor-diagnostics.jpg", "calibration-onshape.jpg"];
 const vrPanelPositions = vrPanelNames.map((name) => vr.indexOf(name));
