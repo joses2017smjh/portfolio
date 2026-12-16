@@ -11,9 +11,9 @@ approach: 'Hybrid retrieval in one PostgreSQL statement: a pgvector HNSW dense l
   parent on a frozen fixture and on public BEIR sets, and techniques that miss their bar stay in the tables.
   It runs on AWS behind CloudFront, deployed by an approval-gated GitHub Actions workflow.'
 result: "SciFact, 300 queries: hybrid retrieval plus reranking improves paired nDCG@10 by 0.075
-  (95% CI 0.053–0.101) over BM25, which reproduces Anserini's baseline (0.6767 vs 0.6789); on the
-  136-question fixture, by 0.307. The live AWS demo costs about $20 a month and serves no reranker, which
-  does not fit its 2 GiB host."
+  (95% CI 0.053–0.101) over BM25, which reproduces Anserini's baseline; on the 136-question fixture, by
+  0.307. The live AWS demo (about $20 a month) searches without the reranker, which does not fit its
+  2 GiB host; Claude answers stay off until a key is stored."
 tags:
 - Python
 - FastAPI
@@ -72,7 +72,7 @@ contribution: >-
 
 <figure class="figure">
   <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04B</span></div>
-  <a href="/media/metanavit/charts/retrieval.svg"><img src="/media/metanavit/charts/retrieval.svg" alt="Bar chart of nDCG@10 with 95% intervals for BM25, dense, hybrid and hybrid plus reranker on the fixture, BEIR SciFact and BEIR FiQA." loading="lazy" decoding="async" width="720" height="1256" /></a>
+  <a href="/media/metanavit/charts/retrieval.svg"><img src="/media/metanavit/charts/retrieval.svg" alt="Bar chart of nDCG@10 with 95% intervals for BM25, dense, hybrid and hybrid plus reranker on the fixture, BEIR SciFact and BEIR FiQA." loading="lazy" decoding="async" width="720" height="1228" /></a>
   <figcaption>FIG. 04B — Mean nDCG@10 by pipeline stage, from the committed results files. Open the chart for full size.</figcaption>
 </figure>
 
@@ -128,9 +128,9 @@ first eight are in the chart:
   picked after the results, won on the fixture and FiQA but tied on SciFact, so its bar is not shown at
   this sample size. Its synthetic training queries came from documents relevant to every fixture question
   and to 78 SciFact and 52 FiQA test queries, so the fixture win is the least clean.
-- **A prompted LLM reranker** (qwen3.5:27b, listwise): better than the served cross-encoder on SciFact and
-  FiQA, not separated from the stronger mxbai-rerank-large-v2, and 19.0 to 51.5 times the served
-  reranker's median time per query.
+- **A prompted LLM reranker** (qwen3.5:27b, listwise): better than the app's default cross-encoder
+  (bge-reranker-v2-m3) on SciFact and FiQA, not separated from the stronger mxbai-rerank-large-v2, and
+  19.0 to 51.5 times the default reranker's median time per query.
 - **Hierarchical summaries** (extractive path trees and RAPTOR): 0 of 4 declared chances passed, and
   RAPTOR made finding the right file worse.
 - **A deep-research agent loop** against single-shot RAG with the same context budget: a tie, +0.000 on
@@ -144,7 +144,7 @@ first eight are in the chart:
 
 <figure class="figure">
   <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04D</span></div>
-  <a href="/media/metanavit/charts/deployment.svg"><img src="/media/metanavit/charts/deployment.svg" alt="Diagram: browser to CloudFront to one EC2 host running FastAPI, PostgreSQL with pgvector and Redis; Claude API off; GitHub Actions deploys through OIDC and SSM." loading="lazy" decoding="async" width="720" height="1581" /></a>
+  <a href="/media/metanavit/charts/deployment.svg"><img src="/media/metanavit/charts/deployment.svg" alt="Diagram: browser to CloudFront to one EC2 host running FastAPI, PostgreSQL with pgvector and Redis; Claude API off; GitHub Actions deploys through OIDC and SSM." loading="lazy" decoding="async" width="720" height="1607" /></a>
   <figcaption>FIG. 04D — The live demo and its deploy path, from the repository's runbook and workflows.</figcaption>
 </figure>
 
@@ -153,9 +153,10 @@ searches the 61-file synthetic fixture. Docker Compose runs FastAPI, PostgreSQL 
 Redis for per-caller quotas, a daily answer budget and an answer cache. It costs $20.43 a month at list
 price, paid from AWS Free plan credits.
 
-- **No reranker on the host, decided from a measurement.** With the reranker loaded, the API process
-  peaked at 2,720 MiB and took 98 s for one query against a 5 s budget, on a 2 GiB host. Every response
-  says the reranker is not loaded.
+- **No reranker on the host, decided from a measurement.** Measured on another machine with two CPU
+  threads, an upper bound for the CPU image, the API process peaked at 2,720 MiB once the reranker had
+  scored one query, which took 98 s against a 5 s budget; the host has 2 GiB. The timing on the host
+  itself has not been run. Every response says the reranker is not loaded.
 - **Security.** CloudFront adds a secret header that the app checks, and the security group admits only
   CloudFront. The host has no SSH and no key pair, uses IMDSv2 only, and reads its secrets from Parameter
   Store.

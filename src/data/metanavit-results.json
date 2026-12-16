@@ -205,7 +205,7 @@
     ]
   },
   "whatLost": {
-    "rule": "Every comparison the facts file marks primary (43): the declared primary arm(s) of each study, technique minus its declared parent, 95% paired percentile bootstrap. M46 shows its no-reranker placement on SciFact and FiQA; M51 shows the cell picked after the results by the rule in FACTS (most datasets above zero, then least negative worst delta).",
+    "rule": "Each study's primary comparisons (43 intervals): the technique minus its declared parent, with a 95% paired percentile bootstrap interval. LLM query processing is shown in its placement without a reranker, on SciFact and FiQA. The distilled reranker is shown at the one of its six settings picked after the results: the most datasets above zero, then the least negative worst result.",
     "words": "Words are the ones stored in each results file (above zero / covers zero / below zero, or win / tie / loss).",
     "panels": [
       {
@@ -672,10 +672,10 @@
           {
             "id": "m52",
             "name": "Prompted LLM reranker (qwen3.5:27b, listwise)",
-            "outcome": "beats only the served reranker",
+            "outcome": "beats only the default reranker",
             "arms": [
               {
-                "label": "vs bge-reranker-v2-m3, the served reranker",
+                "label": "vs bge-reranker-v2-m3, the app's default reranker",
                 "arm": "hybrid+listwise[qwen3.5-27b]@bge-small/top20",
                 "parent": "hybrid+bge-rerank@bge-small/fp32-512/top20",
                 "bar_outcome": "vs X2: not separated; vs X1: better; vs P0: better. Answer: ONLY AGAINST THE SERVED CROSS-ENCODER",

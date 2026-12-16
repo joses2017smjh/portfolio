@@ -236,7 +236,7 @@ function retrievalChart(r) {
   let y = PAD + 30;
   parts.push(text(PAD, y, "nDCG@10 by pipeline stage", { size: 30, weight: 600 }));
   y += 34;
-  let [p, h] = para(PAD, y, `Mean and ${data.interval} interval, with bge-small-en-v1.5 embeddings and the bge-reranker-v2-m3 reranker. Higher is better.`, W - 2 * PAD, { size: 21, fill: C.dim, lh: 28 });
+  let [p, h] = para(PAD, y, "Mean and 95% bootstrap interval, with bge-small-en-v1.5 embeddings and the bge-reranker-v2-m3 reranker. Higher is better.", W - 2 * PAD, { size: 21, fill: C.dim, lh: 28 });
   parts.push(p);
   y += h - 6;
   for (const d of r.datasets) {
@@ -474,7 +474,7 @@ function deploymentChart(d) {
   [p, h] = para(PAD + 14, hostTop + 60, `Admits CloudFront only; ${v("host_hardening")}.`, hostW - 28, { size: 20, fill: C.dim, lh: 26 });
   parts2.push(p);
   let iy = hostTop + 40 + h + 4;
-  const [apiS, apiH] = card(hx, iy, hw, "FastAPI", `Image pinned by digest. Hybrid search without the reranker, which peaked at ${v("reranker_peak_mib").toLocaleString("en-US")} MiB and took ${Math.round(v("rerank_seconds"))} s for one query (budget ${v("retrieve_budget_s")} s).`);
+  const [apiS, apiH] = card(hx, iy, hw, "FastAPI", `Image pinned by digest. Hybrid search without the reranker: measured off the host on two CPU threads, it peaked at ${v("reranker_peak_mib").toLocaleString("en-US")} MiB and took ${Math.round(v("rerank_seconds"))} s for one query (budget ${v("retrieve_budget_s")} s).`);
   const apiY = iy;
   iy += apiH + 30;
   const [pgS, pgH] = card(hx, iy, hw, "PostgreSQL 16 + pgvector", `One SQL statement: HNSW dense search (${v("embedder")}) and full text (ts_rank_cd, not BM25), fused by reciprocal rank fusion.`);
