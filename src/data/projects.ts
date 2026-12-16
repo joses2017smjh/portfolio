@@ -449,11 +449,11 @@ export const PROJECTS: Project[] = [
 
   {
     slug: "metanavit",
-    title: "MetaNaviT: Retrieval over Research Files",
+    title: "MetaNaviT: Hybrid Search and RAG over Research Files",
     oneLineResult:
-      "On 300 SciFact queries, hybrid retrieval plus reranking improves paired nDCG@10 by 0.075 over BM25 (95% bootstrap CI 0.053–0.101); the fp16/cap-512 GPU configuration lowers benchmark p50 from 923 to 191 ms with a quality tie.",
+      "On 300 SciFact queries, hybrid retrieval plus reranking improves paired nDCG@10 by 0.075 over BM25 (95% bootstrap CI 0.053–0.101); the live demo runs on AWS for about $20 a month, without the reranker.",
     lane: ["ml-engineering"],
-    period: "Oct 2024 – Aug 2026",
+    period: "Oct 2024 – Dec 2026",
     status: "shipped",
     heroAsset: "/media/metanavit/ask.mp4",
     heroPoster: "/media/metanavit/ask_poster.jpg",
@@ -466,27 +466,27 @@ export const PROJECTS: Project[] = [
       },
       {
         label: "SciFact in-memory GPU benchmark query p50",
-        value: "923 → 191 ms; quality tie",
+        value: "896 → 170 ms; no detected ranking change",
         source: "bench/results/beir_scifact.json",
-        note: "fp32 uncapped versus fp16/cap-512 reranker, top 20. Paired nDCG@10 delta +0.002, CI [-0.008, 0.010]. Not end-to-end service latency; CPU uses a different configuration.",
+        note: "fp32 uncapped versus fp16 at max length 512, reranking the top 20, on a Quadro RTX 8000. Two paired nDCG@10 steps: cap 512 vs uncapped +0.0016 [-0.0078, +0.0102]; fp16 vs fp32 +0.0000. Not end-to-end service latency.",
       },
       {
         label: "Historical fixture Recall@50 — 136 queries, 61 files",
-        value: "0.938",
+        value: "0.940",
         source: "bench/results/latest.json",
-        note: "Historical hash-embedding/token-overlap fixture, not a live neural-model or large-corpus benchmark. results[].retrieval is 0.9382; unchanged by rerank, router, or staleness.",
+        note: "Historical hash-embedding/token-overlap fixture, not a live neural-model or large-corpus benchmark. results[].retrieval is 0.9397.",
       },
       {
         label: "Historical fixture nDCG@10 — full stack",
         value: "0.493",
         source: "bench/results/latest.json",
-        note: "Historical hash-embedding/token-overlap fixture: hybrid+rerank+router+staleness = 0.4926; overlap rerank alone is 0.4517. Separate from SciFact neural-model evaluation.",
+        note: "Historical hash-embedding/token-overlap fixture: hybrid+rerank+router+staleness = 0.4934; overlap rerank alone is 0.4525. Separate from SciFact neural-model evaluation.",
       },
       {
         label: "Historical fixture exact-path nDCG@10 — router (n = 8)",
         value: "0.875 → 0.938",
         source: "bench/results/latest.json",
-        note: "by_category.exact_path: 0.875 at hybrid+rerank, 0.9375 with the router. The repo README quotes 0.596 → 0.938, a different pair of configs; both are true.",
+        note: "by_category.exact_path: 0.875 at hybrid+rerank, 0.9375 with the router. n = 8, and the paired interval includes zero.",
       },
       {
         label: "Historical fixture scale",
@@ -495,17 +495,17 @@ export const PROJECTS: Project[] = [
         note: "File is 136 lines. n_gold and n_files in latest.json agree. No LLM judge.",
       },
       {
-        label: "Historical fixture graph expansion — negative control",
+        label: "Historical fixture graph expansion — negative control (recorded sweep)",
         value: "Recall@50 0.938 → 0.986, nDCG@10 0.495 → 0.446",
         source: "bench/results/sweeps.json",
-        note: "One hop costs ~6× wall time and loses ranking quality; default stays graph_hops = 0.",
+        note: "One hop costs ~6× wall time and loses ranking quality; default stays graph_hops = 0. Recorded at an older commit and not re-run.",
       },
     ],
     repoUrl: "https://github.com/joses2017smjh/MetaNavT",
     repoBranch: "main",
     siteUrl: `${SITE}/projects/metanavit`,
     collaboration:
-      "MetaNaviT began as a team capstone at klaurie/MetaNaviT, where I am one of seven contributors (40 of 305 commits). This repository is my own later rebuild, and every metric above was measured here, not there.",
+      "MetaNaviT began as a six-person university capstone (klaurie/MetaNaviT), where I built the retrieval and data APIs. This repository is a copy of it with the full history; everything since 2026 is my solo work, and every metric above was measured here.",
     deepLinks: [
       {
         label: "SciFact neural-model paired benchmark",
@@ -524,6 +524,10 @@ export const PROJECTS: Project[] = [
         url: "https://github.com/joses2017smjh/MetaNavT/blob/main/app/retrieval/router.py",
       },
       {
+        label: "Live demo on AWS",
+        url: "https://d26sc4g7hhx8h3.cloudfront.net",
+      },
+      {
         label: "Original team capstone",
         url: "https://github.com/klaurie/MetaNaviT",
       },
@@ -533,10 +537,12 @@ export const PROJECTS: Project[] = [
       "FastAPI",
       "PostgreSQL",
       "pgvector",
-      "BM25",
-      "RRF",
-      "MCP",
+      "RAG",
+      "Claude API",
+      "AWS",
+      "Terraform",
       "Docker",
+      "MCP",
     ],
   },
 
