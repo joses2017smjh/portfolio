@@ -1601,7 +1601,8 @@ a.tile:hover .tile-title {
 }
 
 .prose img,
-.prose video {
+.prose video,
+.key-figure img {
   width: 100%;
   height: auto;
   border: 1px solid var(--hairline);

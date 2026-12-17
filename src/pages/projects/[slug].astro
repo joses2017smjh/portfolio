@@ -30,6 +30,7 @@ const {
   paper,
   paperStrip,
   diagram,
+  keyFigure,
   links = [],
   demo,
   video,
@@ -56,8 +57,10 @@ const trackAnchor = {
 
 // One FIG. NNA…NNZ letter sequence across every strip on the page:
 // section strips letter first, the gallery continues after them.
+// A key figure, when there is one, takes letter A.
+const pad = String(number).padStart(2, "0");
 const sectionOffsets: number[] = [];
-let letterCount = 0;
+let letterCount = keyFigure ? 1 : 0;
 for (const s of sections) {
   sectionOffsets.push(letterCount);
   letterCount += s.figures?.length ?? 0;
@@ -91,6 +94,37 @@ for (const s of sections) {
     <h2 id="result-title">Result & current limits</h2>
     <p>{result}</p>
   </section>
+
+  {
+    keyFigure && (
+      <figure class="figure key-figure">
+        <div class="figure-rule" aria-hidden="true">
+          <span class="figure-number">{`FIG. ${pad}A`}</span>
+        </div>
+        <a href={keyFigure.image}>
+          <picture>
+            {keyFigure.narrow && (
+              <source
+                media="(max-width: 480px)"
+                srcset={keyFigure.narrow.image}
+                width={keyFigure.narrow.width}
+                height={keyFigure.narrow.height}
+              />
+            )}
+            <img
+              src={keyFigure.image}
+              alt={keyFigure.alt}
+              loading="lazy"
+              decoding="async"
+              width={keyFigure.width}
+              height={keyFigure.height}
+            />
+          </picture>
+        </a>
+        <figcaption>{`FIG. ${pad}A — ${keyFigure.caption}`}</figcaption>
+      </figure>
+    )
+  }
 
   <h2>Problem</h2>
   <p>{problem}</p>

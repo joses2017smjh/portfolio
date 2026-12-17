@@ -55,7 +55,7 @@ Source: [Maze study](https://github.com/joses2017smjh/bhl-robustness-ladder/blob
 | 12–20 s | Show retrieval candidates, source path and staleness trace. | Explain why this file was selected. |
 | 20–25 s | Resolved value plus a link to a named benchmark. | Keep the demo corpus distinct from external ranking evaluation. |
 
-Sources: [MetaNaviT](https://github.com/joses2017smjh/MetaNavT#readme), `doc/gifs/ask.gif`, and `doc/demo/traces.json`. Existing animated traces must remain labelled illustrations/fixture replays. If adding a file-change approval scene, capture it as a separate flow and show the preview before applying.
+Sources: [MetaNaviT](https://github.com/joses2017smjh/MetaNavT#readme), `docs/media/demo-staleness-question.gif` (recorded from the live demo on 2026-12-16), and `doc/demo/traces.json`. Existing animated traces must remain labelled illustrations/fixture replays. If adding a file-change approval scene, capture it as a separate flow and show the preview before applying.
 
 ## Bimanual garment folding
 

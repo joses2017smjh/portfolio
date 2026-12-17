@@ -455,8 +455,8 @@ export const PROJECTS: Project[] = [
     lane: ["ml-engineering"],
     period: "Oct 2024 – Dec 2026",
     status: "shipped",
-    heroAsset: "/media/metanavit/ask.mp4",
-    heroPoster: "/media/metanavit/ask_poster.jpg",
+    heroAsset: "/media/metanavit/search-live-2026-12-16.mp4",
+    heroPoster: "/media/metanavit/search-live-2026-12-16.jpg",
     metrics: [
       {
         label: "SciFact paired nDCG@10 gain over BM25 — 300 queries",

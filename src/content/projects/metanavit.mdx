@@ -37,21 +37,36 @@ links:
   href: https://github.com/joses2017smjh/MetaNavT/blob/main/doc/deploy.md
 - label: Approval-grant tests
   href: https://github.com/joses2017smjh/MetaNavT/blob/main/bench/results/trusted_actions_v2.json
-video: /media/metanavit/ask.mp4
-poster: /media/metanavit/ask_poster.jpg
-image: /media/metanavit/workflow.png
-alt: Illustrated retrieval trace selecting the current learning-rate configuration and citing its source.
-figcaption: Illustrated retrieval workflow on demo files. This is not a large-corpus or live-model benchmark.
+video: /media/metanavit/search-live-2026-12-16.mp4
+poster: /media/metanavit/search-live-2026-12-16.jpg
+image: /media/metanavit/search-live-2026-12-16.jpg
+alt: "Recording of the live demo: the question 'What learning rate did run 47 use?' returns ranked excerpts
+  with file, byte range and scores; then a run 40 search."
+figcaption: "Two searches on the 61-file fixture, recorded from the live demo on 2026-12-16; not a
+  large-corpus benchmark."
+keyFigure:
+  image: /media/metanavit/charts/retrieval.svg
+  width: 720
+  height: 1256
+  narrow:
+    image: /media/metanavit/charts/retrieval-narrow.svg
+    width: 540
+    height: 1536
+  alt: "Bar chart of nDCG@10 with 95% intervals for BM25, dense, hybrid and hybrid plus reranker on the fixture, BEIR SciFact and BEIR FiQA. Hybrid plus reranker beats BM25 on all three; on SciFact the hybrid and reranker steps are ties, and on FiQA hybrid scores below dense alone."
+  caption: "Mean nDCG@10 by pipeline stage, from the committed results files. Open the chart for full size."
 sections:
-- heading: How a query is ranked (illustrated)
-  body: Keyword and dense search each return a ranked list; reciprocal rank fusion merges them, and a
-    reranker can reorder the top. The animation uses demo files to show the idea; the measured results
-    follow.
+- heading: "How a query is ranked"
+  body: "Keyword and dense search each return a ranked list; reciprocal rank fusion merges them, and a
+    cross-encoder reranker can reorder the top. The clip steps through the live demo's pipeline panel,
+    which shows each stage with the settings the server reported. On the live demo the reranker and Claude
+    answers are off (no API key), so hits keep the fused order. The measured results follow."
   figures:
-  - image: /media/metanavit/hybrid.mp4
-    alt: BM25 and dense result lists combined by reciprocal rank fusion.
-    caption: 'Illustrated ranking pipeline: lexical and dense candidates merge through RRF.'
-    poster: /media/metanavit/hybrid.jpg
+  - image: /media/metanavit/pipeline-live-2026-12-16.mp4
+    alt: "Recording of the live demo's pipeline panel: Route, Lexical, Dense, Fuse, Rerank and Cited
+      answer (both off here), with the settings the server reported."
+    caption: "The pipeline panel, stage by stage, with the settings the server reported; recorded from the
+      live demo on 2026-12-16."
+    poster: /media/metanavit/pipeline-live-2026-12-16.jpg
 date: 2026-12-16
 order: 4
 featured: false
@@ -60,7 +75,7 @@ card:
   title: "MetaNaviT: Hybrid Search and RAG on AWS"
   summary: "Hybrid search and cited answers over research files, benchmarked against BM25."
   evidence: "+0.075 nDCG@10 over BM25 on 300 SciFact queries (CI +0.053 to +0.101); live on AWS for about $20 a month."
-  caption: "Illustrated workflow on demo files."
+  caption: "Search, recorded from the live demo on 2026-12-16."
   tags: ["RAG","pgvector","AWS"]
 contribution: >-
   Built the retrieval and data APIs on the original six-person team, a university capstone. Independent 2026
@@ -71,11 +86,7 @@ contribution: >-
 
 ## Retrieval results
 
-<figure class="figure">
-  <div class="figure-rule" aria-hidden="true"><span class="figure-number">FIG. 04B</span></div>
-  <a href="/media/metanavit/charts/retrieval.svg"><picture><source media="(max-width: 480px)" srcset="/media/metanavit/charts/retrieval-narrow.svg" width="540" height="1536" /><img src="/media/metanavit/charts/retrieval.svg" alt="Bar chart of nDCG@10 with 95% intervals for BM25, dense, hybrid and hybrid plus reranker on the fixture, BEIR SciFact and BEIR FiQA. Hybrid plus reranker beats BM25 on all three; on SciFact the hybrid and reranker steps are ties, and on FiQA hybrid scores below dense alone." loading="lazy" decoding="async" width="720" height="1256" /></picture></a>
-  <figcaption>FIG. 04B — Mean nDCG@10 by pipeline stage, from the committed results files. Open the chart for full size.</figcaption>
-</figure>
+FIG. 04A, under the result at the top of the page, charts the numbers below.
 
 On the project's synthetic fixture (61 files, 136 questions), hybrid search with the reranker scores
 +0.307 nDCG@10 over BM25 (95% CI +0.259 to +0.353); the fixture is small, so the reranker rescores most
