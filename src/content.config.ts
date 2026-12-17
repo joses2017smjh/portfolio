@@ -49,6 +49,26 @@ const projects = defineCollection({
         caption: z.string().max(160),
       })
       .optional(),
+    // One chart shown open, right under "Result & current limits", for a
+    // project whose headline result is a chart; everything else stays in the
+    // collapsed details. It takes letter A, and section strips continue after.
+    keyFigure: z
+      .object({
+        image: z.string(),
+        width: z.number().int().positive(),
+        height: z.number().int().positive(),
+        // Optional narrow version, swapped in at 480px wide and below.
+        narrow: z
+          .object({
+            image: z.string(),
+            width: z.number().int().positive(),
+            height: z.number().int().positive(),
+          })
+          .optional(),
+        alt: z.string().max(320),
+        caption: z.string().max(140),
+      })
+      .optional(),
     // Extra links with their own labels (a sibling repo, a mirror, a demo).
     links: z
       .array(z.object({ label: z.string().max(40), href: z.string().url() }))
