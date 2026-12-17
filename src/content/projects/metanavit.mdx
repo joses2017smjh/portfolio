@@ -57,9 +57,9 @@ keyFigure:
 sections:
 - heading: "How a query is ranked"
   body: "Keyword and dense search each return a ranked list; reciprocal rank fusion merges them, and a
-    cross-encoder reranker can reorder the top. The clip steps through the live demo's pipeline panel,
-    which shows each stage with the settings the server reported. On the live demo the reranker and Claude
-    answers are off (no API key), so hits keep the fused order. The measured results follow."
+    cross-encoder reranker can reorder the top. The clip steps through the live demo's pipeline panel, with
+    the settings the server reported. There the reranker is off (it does not fit the 2 GiB host), so hits
+    keep the fused order, and Claude answers are off (no API key)."
   figures:
   - image: /media/metanavit/pipeline-live-2026-12-16.mp4
     alt: "Recording of the live demo's pipeline panel: Route, Lexical, Dense, Fuse, Rerank and Cited
