@@ -24,7 +24,7 @@
 <line x1="191.56" y1="3582" x2="191.56" y2="3642" stroke="#e8e8e6" stroke-width="1"/><line x1="275.78" y1="3582" x2="275.78" y2="3642" stroke="#e8e8e6" stroke-width="1"/><line x1="360" y1="3582" x2="360" y2="3642" stroke="#e8e8e6" stroke-width="1"/><line x1="444.22" y1="3582" x2="444.22" y2="3642" stroke="#131313" stroke-width="1.5"/><line x1="528.44" y1="3582" x2="528.44" y2="3642" stroke="#e8e8e6" stroke-width="1"/>
 <text class="s" x="28" y="58" font-size="30" font-weight="600">Techniques that did not</text><text class="s" x="28" y="94" font-size="30" font-weight="600">pass their declared bar</text>
 <text class="s" x="28" y="128" font-size="21" fill="#6f6f6f">Selected primary comparisons of eight studies: technique minus its</text><text class="s" x="28" y="156" font-size="21" fill="#6f6f6f">parent, 95% paired percentile bootstrap interval. Right of zero is</text><text class="s" x="28" y="184" font-size="21" fill="#6f6f6f">better. Words are the ones stored in the results files. What each</text><text class="s" x="28" y="212" font-size="21" fill="#6f6f6f">study leaves out is named under it.</text>
-<circle cx="36" cy="245" r="7" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="36" cy="245" r="7" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="s" x="50" y="252" font-size="21" fill="#6f6f6f">above zero / win</text>
 <circle cx="233.038" cy="245" r="7" fill="#6f6f6f" stroke="#ffffff" stroke-width="2"/>
 <text class="s" x="247.04" y="252" font-size="21" fill="#6f6f6f">covers zero / tie</text>
@@ -47,8 +47,8 @@
 <circle cx="424.53" cy="557" r="6.5" fill="#6f6f6f" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="564" font-size="22" text-anchor="end">covers zero</text>
 <text class="m" x="28" y="594" font-size="22" fill="#6f6f6f">FiQA 648</text>
-<line x1="416.82" y1="587" x2="429.92" y2="587" stroke="#ffffff" stroke-width="5"/><line x1="416.82" y1="580" x2="416.82" y2="594" stroke="#ffffff" stroke-width="5"/><line x1="429.92" y1="580" x2="429.92" y2="594" stroke="#ffffff" stroke-width="5"/><line x1="416.82" y1="587" x2="429.92" y2="587" stroke="#1f3fa6" stroke-width="2"/><line x1="416.82" y1="581" x2="416.82" y2="593" stroke="#1f3fa6" stroke-width="2"/><line x1="429.92" y1="581" x2="429.92" y2="593" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="423.33" cy="587" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="416.82" y1="587" x2="429.92" y2="587" stroke="#ffffff" stroke-width="5"/><line x1="416.82" y1="580" x2="416.82" y2="594" stroke="#ffffff" stroke-width="5"/><line x1="429.92" y1="580" x2="429.92" y2="594" stroke="#ffffff" stroke-width="5"/><line x1="416.82" y1="587" x2="429.92" y2="587" stroke="#1767a8" stroke-width="2"/><line x1="416.82" y1="581" x2="416.82" y2="593" stroke="#1767a8" stroke-width="2"/><line x1="429.92" y1="581" x2="429.92" y2="593" stroke="#1767a8" stroke-width="2"/>
+<circle cx="423.33" cy="587" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="594" font-size="22" text-anchor="end">above zero</text>
 <text class="s" x="28" y="628" font-size="23">Multi-query expansion</text>
 <text class="m" x="28" y="656" font-size="22" fill="#6f6f6f">Fixture 68</text>
@@ -86,8 +86,8 @@
 <circle cx="258.48" cy="923" r="6.5" fill="#a31621" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="930" font-size="22" text-anchor="end">below zero</text>
 <text class="m" x="28" y="960" font-size="22" fill="#6f6f6f">FiQA 648</text>
-<line x1="421.54" y1="953" x2="442.72" y2="953" stroke="#ffffff" stroke-width="5"/><line x1="421.54" y1="946" x2="421.54" y2="960" stroke="#ffffff" stroke-width="5"/><line x1="442.72" y1="946" x2="442.72" y2="960" stroke="#ffffff" stroke-width="5"/><line x1="421.54" y1="953" x2="442.72" y2="953" stroke="#1f3fa6" stroke-width="2"/><line x1="421.54" y1="947" x2="421.54" y2="959" stroke="#1f3fa6" stroke-width="2"/><line x1="442.72" y1="947" x2="442.72" y2="959" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="431.94" cy="953" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="421.54" y1="953" x2="442.72" y2="953" stroke="#ffffff" stroke-width="5"/><line x1="421.54" y1="946" x2="421.54" y2="960" stroke="#ffffff" stroke-width="5"/><line x1="442.72" y1="946" x2="442.72" y2="960" stroke="#ffffff" stroke-width="5"/><line x1="421.54" y1="953" x2="442.72" y2="953" stroke="#1767a8" stroke-width="2"/><line x1="421.54" y1="947" x2="421.54" y2="959" stroke="#1767a8" stroke-width="2"/><line x1="442.72" y1="947" x2="442.72" y2="959" stroke="#1767a8" stroke-width="2"/>
+<circle cx="431.94" cy="953" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="960" font-size="22" text-anchor="end">above zero</text>
 <text class="s" x="28" y="1004" font-size="24" font-weight="600">Fine-tuned bge-small embedder vs hybrid search</text>
 <text class="s" x="28" y="1032" font-size="21" font-weight="600" fill="#6f6f6f">does not pass</text>
@@ -141,8 +141,8 @@
 <circle cx="427.08" cy="1494" r="6.5" fill="#6f6f6f" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="1501" font-size="22" text-anchor="end">covers zero</text>
 <text class="m" x="28" y="1531" font-size="22" fill="#6f6f6f">FiQA 648</text>
-<line x1="440.63" y1="1524" x2="462.49" y2="1524" stroke="#ffffff" stroke-width="5"/><line x1="440.63" y1="1517" x2="440.63" y2="1531" stroke="#ffffff" stroke-width="5"/><line x1="462.49" y1="1517" x2="462.49" y2="1531" stroke="#ffffff" stroke-width="5"/><line x1="440.63" y1="1524" x2="462.49" y2="1524" stroke="#1f3fa6" stroke-width="2"/><line x1="440.63" y1="1518" x2="440.63" y2="1530" stroke="#1f3fa6" stroke-width="2"/><line x1="462.49" y1="1518" x2="462.49" y2="1530" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="451.56" cy="1524" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="440.63" y1="1524" x2="462.49" y2="1524" stroke="#ffffff" stroke-width="5"/><line x1="440.63" y1="1517" x2="440.63" y2="1531" stroke="#ffffff" stroke-width="5"/><line x1="462.49" y1="1517" x2="462.49" y2="1531" stroke="#ffffff" stroke-width="5"/><line x1="440.63" y1="1524" x2="462.49" y2="1524" stroke="#1767a8" stroke-width="2"/><line x1="440.63" y1="1518" x2="440.63" y2="1530" stroke="#1767a8" stroke-width="2"/><line x1="462.49" y1="1518" x2="462.49" y2="1530" stroke="#1767a8" stroke-width="2"/>
+<circle cx="451.56" cy="1524" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="1531" font-size="22" text-anchor="end">above zero</text>
 <text class="s" x="28" y="1565" font-size="23">colbertv2 reranking the top 20</text>
 <text class="m" x="28" y="1593" font-size="22" fill="#6f6f6f">Fixture 68</text>
@@ -161,16 +161,16 @@
 <text class="s" x="28" y="1725" font-size="21" font-weight="600" fill="#6f6f6f">not demonstrated at this n</text>
 <text class="s" x="28" y="1755" font-size="21" fill="#6f6f6f">Top 5 at 256 tokens: the best of the six cells under the CPU budget</text><text class="s" x="28" y="1782" font-size="21" fill="#6f6f6f">(three distilled students and three stock MiniLM rerankers, which all</text><text class="s" x="28" y="1809" font-size="21" fill="#6f6f6f">lost on SciFact), picked after the results. Its synthetic training queries</text><text class="s" x="28" y="1836" font-size="21" fill="#6f6f6f">came from documents relevant to every fixture question and to</text><text class="s" x="28" y="1863" font-size="21" fill="#6f6f6f">some SciFact and FiQA queries; it never saw a test query or label.</text>
 <text class="m" x="28" y="1893" font-size="22" fill="#6f6f6f">Fixture 68</text>
-<line x1="448.26" y1="1886" x2="500.15" y2="1886" stroke="#ffffff" stroke-width="5"/><line x1="448.26" y1="1879" x2="448.26" y2="1893" stroke="#ffffff" stroke-width="5"/><line x1="500.15" y1="1879" x2="500.15" y2="1893" stroke="#ffffff" stroke-width="5"/><line x1="448.26" y1="1886" x2="500.15" y2="1886" stroke="#1f3fa6" stroke-width="2"/><line x1="448.26" y1="1880" x2="448.26" y2="1892" stroke="#1f3fa6" stroke-width="2"/><line x1="500.15" y1="1880" x2="500.15" y2="1892" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="472.67" cy="1886" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="448.26" y1="1886" x2="500.15" y2="1886" stroke="#ffffff" stroke-width="5"/><line x1="448.26" y1="1879" x2="448.26" y2="1893" stroke="#ffffff" stroke-width="5"/><line x1="500.15" y1="1879" x2="500.15" y2="1893" stroke="#ffffff" stroke-width="5"/><line x1="448.26" y1="1886" x2="500.15" y2="1886" stroke="#1767a8" stroke-width="2"/><line x1="448.26" y1="1880" x2="448.26" y2="1892" stroke="#1767a8" stroke-width="2"/><line x1="500.15" y1="1880" x2="500.15" y2="1892" stroke="#1767a8" stroke-width="2"/>
+<circle cx="472.67" cy="1886" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="1893" font-size="22" text-anchor="end">win</text>
 <text class="m" x="28" y="1923" font-size="22" fill="#6f6f6f">SciFact 300</text>
 <line x1="391.89" y1="1916" x2="419.44" y2="1916" stroke="#ffffff" stroke-width="5"/><line x1="391.89" y1="1909" x2="391.89" y2="1923" stroke="#ffffff" stroke-width="5"/><line x1="419.44" y1="1909" x2="419.44" y2="1923" stroke="#ffffff" stroke-width="5"/><line x1="391.89" y1="1916" x2="419.44" y2="1916" stroke="#6f6f6f" stroke-width="2"/><line x1="391.89" y1="1910" x2="391.89" y2="1922" stroke="#6f6f6f" stroke-width="2"/><line x1="419.44" y1="1910" x2="419.44" y2="1922" stroke="#6f6f6f" stroke-width="2"/>
 <circle cx="405.67" cy="1916" r="6.5" fill="#6f6f6f" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="1923" font-size="22" text-anchor="end">tie</text>
 <text class="m" x="28" y="1953" font-size="22" fill="#6f6f6f">FiQA 648</text>
-<line x1="423.04" y1="1946" x2="437.26" y2="1946" stroke="#ffffff" stroke-width="5"/><line x1="423.04" y1="1939" x2="423.04" y2="1953" stroke="#ffffff" stroke-width="5"/><line x1="437.26" y1="1939" x2="437.26" y2="1953" stroke="#ffffff" stroke-width="5"/><line x1="423.04" y1="1946" x2="437.26" y2="1946" stroke="#1f3fa6" stroke-width="2"/><line x1="423.04" y1="1940" x2="423.04" y2="1952" stroke="#1f3fa6" stroke-width="2"/><line x1="437.26" y1="1940" x2="437.26" y2="1952" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="430" cy="1946" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="423.04" y1="1946" x2="437.26" y2="1946" stroke="#ffffff" stroke-width="5"/><line x1="423.04" y1="1939" x2="423.04" y2="1953" stroke="#ffffff" stroke-width="5"/><line x1="437.26" y1="1939" x2="437.26" y2="1953" stroke="#ffffff" stroke-width="5"/><line x1="423.04" y1="1946" x2="437.26" y2="1946" stroke="#1767a8" stroke-width="2"/><line x1="423.04" y1="1940" x2="423.04" y2="1952" stroke="#1767a8" stroke-width="2"/><line x1="437.26" y1="1940" x2="437.26" y2="1952" stroke="#1767a8" stroke-width="2"/>
+<circle cx="430" cy="1946" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="1953" font-size="22" text-anchor="end">win</text>
 <text class="s" x="28" y="1997" font-size="24" font-weight="600">Prompted LLM reranker (qwen3.5:27b, listwise)</text>
 <text class="s" x="28" y="2025" font-size="21" font-weight="600" fill="#6f6f6f">beats only the default reranker</text>
@@ -181,12 +181,12 @@
 <circle cx="441.98" cy="2161" r="6.5" fill="#6f6f6f" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="2168" font-size="22" text-anchor="end">covers zero</text>
 <text class="m" x="28" y="2198" font-size="22" fill="#6f6f6f">SciFact 300</text>
-<line x1="426.78" y1="2191" x2="466.46" y2="2191" stroke="#ffffff" stroke-width="5"/><line x1="426.78" y1="2184" x2="426.78" y2="2198" stroke="#ffffff" stroke-width="5"/><line x1="466.46" y1="2184" x2="466.46" y2="2198" stroke="#ffffff" stroke-width="5"/><line x1="426.78" y1="2191" x2="466.46" y2="2191" stroke="#1f3fa6" stroke-width="2"/><line x1="426.78" y1="2185" x2="426.78" y2="2197" stroke="#1f3fa6" stroke-width="2"/><line x1="466.46" y1="2185" x2="466.46" y2="2197" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="447.07" cy="2191" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="426.78" y1="2191" x2="466.46" y2="2191" stroke="#ffffff" stroke-width="5"/><line x1="426.78" y1="2184" x2="426.78" y2="2198" stroke="#ffffff" stroke-width="5"/><line x1="466.46" y1="2184" x2="466.46" y2="2198" stroke="#ffffff" stroke-width="5"/><line x1="426.78" y1="2191" x2="466.46" y2="2191" stroke="#1767a8" stroke-width="2"/><line x1="426.78" y1="2185" x2="426.78" y2="2197" stroke="#1767a8" stroke-width="2"/><line x1="466.46" y1="2185" x2="466.46" y2="2197" stroke="#1767a8" stroke-width="2"/>
+<circle cx="447.07" cy="2191" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="2198" font-size="22" text-anchor="end">above zero</text>
 <text class="m" x="28" y="2228" font-size="22" fill="#6f6f6f">FiQA 648</text>
-<line x1="418.24" y1="2221" x2="442.72" y2="2221" stroke="#ffffff" stroke-width="5"/><line x1="418.24" y1="2214" x2="418.24" y2="2228" stroke="#ffffff" stroke-width="5"/><line x1="442.72" y1="2214" x2="442.72" y2="2228" stroke="#ffffff" stroke-width="5"/><line x1="418.24" y1="2221" x2="442.72" y2="2221" stroke="#1f3fa6" stroke-width="2"/><line x1="418.24" y1="2215" x2="418.24" y2="2227" stroke="#1f3fa6" stroke-width="2"/><line x1="442.72" y1="2215" x2="442.72" y2="2227" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="430.22" cy="2221" r="6.5" fill="#1f3fa6" stroke="#ffffff" stroke-width="2"/>
+<line x1="418.24" y1="2221" x2="442.72" y2="2221" stroke="#ffffff" stroke-width="5"/><line x1="418.24" y1="2214" x2="418.24" y2="2228" stroke="#ffffff" stroke-width="5"/><line x1="442.72" y1="2214" x2="442.72" y2="2228" stroke="#ffffff" stroke-width="5"/><line x1="418.24" y1="2221" x2="442.72" y2="2221" stroke="#1767a8" stroke-width="2"/><line x1="418.24" y1="2215" x2="418.24" y2="2227" stroke="#1767a8" stroke-width="2"/><line x1="442.72" y1="2215" x2="442.72" y2="2227" stroke="#1767a8" stroke-width="2"/>
+<circle cx="430.22" cy="2221" r="6.5" fill="#1767a8" stroke="#ffffff" stroke-width="2"/>
 <text class="m" x="692" y="2228" font-size="22" text-anchor="end">above zero</text>
 <text class="s" x="28" y="2262" font-size="23">vs mxbai-rerank-large-v2</text>
 <text class="m" x="28" y="2290" font-size="22" fill="#6f6f6f">Fixture 68</text>

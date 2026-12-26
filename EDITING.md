@@ -113,6 +113,41 @@ gallery:
 For a video loop instead of an image, use `video:` plus a required
 `poster:` frame (shown to reduced-motion visitors), and drop `image:`.
 
+4. Everything in `sections:`, `gallery:` and the markdown body sits inside the
+   collapsed "More demos, engineering decisions, and evaluation notes" panel.
+   To show one chart without a click, right under "Result & current
+   limits", set `keyFigure:` (see `metanavit.mdx`). It becomes FIG. NNA, and
+   the section figures letter on from B:
+
+```yaml
+keyFigure:
+  image: "/media/metanavit/charts/retrieval.svg"
+  width: 720
+  height: 1256
+  narrow:                       # optional: swapped in at 480px wide and below
+    image: "/media/metanavit/charts/retrieval-narrow.svg"
+    width: 540
+    height: 1536
+  alt: "What the chart shows, in a sentence or two."   # max 320
+  caption: "Short caption."                           # max 140
+```
+
+5. A project with its own logo and colours can set `brand:`. The logo goes
+   beside the page title, and the two colours tint that page's "Result &
+   current limits" box. Pages without `brand:` keep the site's blue and grey:
+
+```yaml
+brand:
+  logo: "/media/metanavit/logo.jpeg"
+  accent: "#1767a8"   # the box's left rule; keep it readable on white
+  wash: "#e7f5fe"     # the box's background; body text sits on it
+```
+
+   The MetaNaviT charts take their blues from the same logo. They are
+   generated, not drawn: change the colours or the numbers in
+   `scripts/metanavit-charts.mjs` and `src/data/metanavit-results.json`,
+   then run `node scripts/metanavit-charts.mjs`.
+
 ## Reordering / adding / hiding projects
 
 - `track:` places each project in a homepage row: `humanoid`, `rag`, or

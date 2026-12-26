@@ -28,12 +28,14 @@ const C = {
   dim: "#6f6f6f",
   hairline: "#e8e8e6",
   surface: "#f5f5f3",
-  blue: "#1f3fa6",
+  // MetaNaviT's own blues, from its logo (a white cloud on sky blue #9ad6f9). `blue` also colours words and labels,
+  // so it is the text-safe step (5.9:1 on white).
+  blue: "#1767a8",
   red: "#a31621",
-  // ordinal steps of the site blue for the pipeline stages, and a neutral grey for the baseline
+  // ordinal steps of the logo blue for the pipeline stages, and a neutral grey for the baseline
   bm25: "#a6a6a1",
-  blue1: "#aebbe6",
-  blue2: "#6a80cf",
+  blue1: "#9ad6f9",
+  blue2: "#45a5e6",
 };
 const WIDE = 720;
 const NARROW = 540;

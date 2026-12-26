@@ -25,25 +25,25 @@
 <rect x="498" y="572" width="194" height="188" rx="6" fill="#ffffff" stroke="#6f6f6f" stroke-width="1.5"/><text class="s" x="512" y="606" font-size="22" font-weight="600">Parameter</text><text class="s" x="512" y="634" font-size="22" font-weight="600">Store</text><text class="s" x="512" y="662" font-size="20" fill="#6f6f6f">Origin secret;</text><text class="s" x="512" y="688" font-size="20" fill="#6f6f6f">optional</text><text class="s" x="512" y="714" font-size="20" fill="#6f6f6f">Anthropic key as</text><text class="s" x="512" y="740" font-size="20" fill="#6f6f6f">a SecureString</text>
 <text class="s" x="28" y="1010" font-size="24" font-weight="600">Deploy</text>
 <text class="s" x="128" y="1010" font-size="20" fill="#6f6f6f">GitHub Actions, one approval per deploy</text>
-<line x1="42" y1="1044" x2="42" y2="1338" stroke="#1f3fa6" stroke-width="2"/>
-<circle cx="42" cy="1044" r="14" fill="#1f3fa6"/><text class="m" x="42" y="1051" font-size="20" fill="#ffffff" text-anchor="middle">1</text>
+<line x1="42" y1="1044" x2="42" y2="1338" stroke="#1767a8" stroke-width="2"/>
+<circle cx="42" cy="1044" r="14" fill="#1767a8"/><text class="m" x="42" y="1051" font-size="20" fill="#ffffff" text-anchor="middle">1</text>
 <text class="s" x="68" y="1051" font-size="21" font-weight="600">CI passes on main</text>
 <text class="s" x="68" y="1077" font-size="20" fill="#6f6f6f">8 required checks</text>
-<circle cx="42" cy="1111" r="14" fill="#1f3fa6"/><text class="m" x="42" y="1118" font-size="20" fill="#ffffff" text-anchor="middle">2</text>
+<circle cx="42" cy="1111" r="14" fill="#1767a8"/><text class="m" x="42" y="1118" font-size="20" fill="#ffffff" text-anchor="middle">2</text>
 <text class="s" x="68" y="1118" font-size="21" font-weight="600">Owner approves the production job</text>
 <text class="s" x="68" y="1144" font-size="20" fill="#6f6f6f">the workflow waits for it</text>
-<circle cx="42" cy="1178" r="14" fill="#1f3fa6"/><text class="m" x="42" y="1185" font-size="20" fill="#ffffff" text-anchor="middle">3</text>
+<circle cx="42" cy="1178" r="14" fill="#1767a8"/><text class="m" x="42" y="1185" font-size="20" fill="#ffffff" text-anchor="middle">3</text>
 <text class="s" x="68" y="1185" font-size="21" font-weight="600">OIDC assumes a deploy role</text>
 <text class="s" x="68" y="1211" font-size="20" fill="#6f6f6f">short-lived credentials, no stored AWS keys</text>
-<circle cx="42" cy="1245" r="14" fill="#1f3fa6"/><text class="m" x="42" y="1252" font-size="20" fill="#ffffff" text-anchor="middle">4</text>
+<circle cx="42" cy="1245" r="14" fill="#1767a8"/><text class="m" x="42" y="1252" font-size="20" fill="#ffffff" text-anchor="middle">4</text>
 <text class="s" x="68" y="1252" font-size="21" font-weight="600">SSM Run Command runs deploy.sh on</text>
 <text class="s" x="68" y="1278" font-size="21" font-weight="600">the host</text>
 <text class="s" x="68" y="1304" font-size="20" fill="#6f6f6f">with the image digest; no SSH</text>
-<circle cx="42" cy="1338" r="14" fill="#1f3fa6"/><text class="m" x="42" y="1345" font-size="20" fill="#ffffff" text-anchor="middle">5</text>
+<circle cx="42" cy="1338" r="14" fill="#1767a8"/><text class="m" x="42" y="1345" font-size="20" fill="#ffffff" text-anchor="middle">5</text>
 <text class="s" x="68" y="1345" font-size="21" font-weight="600">Smoke test of the public URL</text>
 <text class="s" x="68" y="1371" font-size="20" fill="#6f6f6f">page, health, search, answer</text>
-<line x1="472" y1="1245" x2="706" y2="1245" stroke="#1f3fa6" stroke-width="2"/><line x1="706" y1="1245" x2="706" y2="346" stroke="#1f3fa6" stroke-width="2"/><line x1="706" y1="346" x2="491" y2="346" stroke="#1f3fa6" stroke-width="2"/><path d="M480 346L491 352L491 340Z" fill="#1f3fa6"/>
-<text class="m" x="494" y="336" font-size="20" fill="#1f3fa6">deploy</text>
+<line x1="472" y1="1245" x2="706" y2="1245" stroke="#1767a8" stroke-width="2"/><line x1="706" y1="1245" x2="706" y2="346" stroke="#1767a8" stroke-width="2"/><line x1="706" y1="346" x2="491" y2="346" stroke="#1767a8" stroke-width="2"/><path d="M480 346L491 352L491 340Z" fill="#1767a8"/>
+<text class="m" x="494" y="336" font-size="20" fill="#1767a8">deploy</text>
 <line x1="28" y1="1413" x2="692" y2="1413" stroke="#e8e8e6" stroke-width="1"/>
 <text class="s" x="28" y="1449" font-size="22" font-weight="600">Known gaps</text>
 <circle cx="34" cy="1472" r="3.5" fill="#131313"/>

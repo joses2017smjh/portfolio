@@ -18,15 +18,15 @@
 <line x1="396.17" y1="231" x2="433.78" y2="231" stroke="#ffffff" stroke-width="5"/><line x1="396.17" y1="223" x2="396.17" y2="239" stroke="#ffffff" stroke-width="5"/><line x1="433.78" y1="223" x2="433.78" y2="239" stroke="#ffffff" stroke-width="5"/><line x1="396.17" y1="231" x2="433.78" y2="231" stroke="#131313" stroke-width="2"/><line x1="396.17" y1="224" x2="396.17" y2="238" stroke="#131313" stroke-width="2"/><line x1="433.78" y1="224" x2="433.78" y2="238" stroke="#131313" stroke-width="2"/>
 <text class="m" x="443.78" y="239" font-size="21">0.5052</text>
 <text class="s" x="28" y="277" font-size="23">Dense</text>
-<path d="M226.55 258H433.59Q437.59 258 437.59 262V276Q437.59 280 433.59 280H226.55Z" fill="#aebbe6"/>
+<path d="M226.55 258H433.59Q437.59 258 437.59 262V276Q437.59 280 433.59 280H226.55Z" fill="#9ad6f9"/>
 <line x1="416.6" y1="269" x2="457.87" y2="269" stroke="#ffffff" stroke-width="5"/><line x1="416.6" y1="261" x2="416.6" y2="277" stroke="#ffffff" stroke-width="5"/><line x1="457.87" y1="261" x2="457.87" y2="277" stroke="#ffffff" stroke-width="5"/><line x1="416.6" y1="269" x2="457.87" y2="269" stroke="#131313" stroke-width="2"/><line x1="416.6" y1="262" x2="416.6" y2="276" stroke="#131313" stroke-width="2"/><line x1="457.87" y1="262" x2="457.87" y2="276" stroke="#131313" stroke-width="2"/>
 <text class="m" x="467.87" y="277" font-size="21">0.5651</text>
 <text class="s" x="28" y="315" font-size="23">Hybrid (RRF)</text>
-<path d="M226.55 296H482.32Q486.32 296 486.32 300V314Q486.32 318 482.32 318H226.55Z" fill="#6a80cf"/>
+<path d="M226.55 296H482.32Q486.32 296 486.32 300V314Q486.32 318 482.32 318H226.55Z" fill="#45a5e6"/>
 <line x1="467.65" y1="307" x2="504.81" y2="307" stroke="#ffffff" stroke-width="5"/><line x1="467.65" y1="299" x2="467.65" y2="315" stroke="#ffffff" stroke-width="5"/><line x1="504.81" y1="299" x2="504.81" y2="315" stroke="#ffffff" stroke-width="5"/><line x1="467.65" y1="307" x2="504.81" y2="307" stroke="#131313" stroke-width="2"/><line x1="467.65" y1="300" x2="467.65" y2="314" stroke="#131313" stroke-width="2"/><line x1="504.81" y1="300" x2="504.81" y2="314" stroke="#131313" stroke-width="2"/>
 <text class="m" x="514.81" y="315" font-size="21">0.6956</text>
 <text class="s" x="28" y="353" font-size="23">Hybrid + reranker</text>
-<path d="M226.55 334H525.75Q529.75 334 529.75 338V352Q529.75 356 525.75 356H226.55Z" fill="#1f3fa6"/>
+<path d="M226.55 334H525.75Q529.75 334 529.75 338V352Q529.75 356 525.75 356H226.55Z" fill="#1767a8"/>
 <line x1="512.35" y1="345" x2="546.22" y2="345" stroke="#ffffff" stroke-width="5"/><line x1="512.35" y1="337" x2="512.35" y2="353" stroke="#ffffff" stroke-width="5"/><line x1="546.22" y1="337" x2="546.22" y2="353" stroke="#ffffff" stroke-width="5"/><line x1="512.35" y1="345" x2="546.22" y2="345" stroke="#131313" stroke-width="2"/><line x1="512.35" y1="338" x2="512.35" y2="352" stroke="#131313" stroke-width="2"/><line x1="546.22" y1="338" x2="546.22" y2="352" stroke="#131313" stroke-width="2"/>
 <text class="m" x="556.22" y="353" font-size="21">0.8119</text>
 <text class="m" x="226.55" y="386" font-size="20" fill="#6f6f6f" text-anchor="middle">0</text>
@@ -49,15 +49,15 @@
 <line x1="461.79" y1="513" x2="495.06" y2="513" stroke="#ffffff" stroke-width="5"/><line x1="461.79" y1="505" x2="461.79" y2="521" stroke="#ffffff" stroke-width="5"/><line x1="495.06" y1="505" x2="495.06" y2="521" stroke="#ffffff" stroke-width="5"/><line x1="461.79" y1="513" x2="495.06" y2="513" stroke="#131313" stroke-width="2"/><line x1="461.79" y1="506" x2="461.79" y2="520" stroke="#131313" stroke-width="2"/><line x1="495.06" y1="506" x2="495.06" y2="520" stroke="#131313" stroke-width="2"/>
 <text class="m" x="505.06" y="521" font-size="21">0.6767</text>
 <text class="s" x="28" y="559" font-size="23">Dense</text>
-<path d="M226.55 540H491.43Q495.43 540 495.43 544V558Q495.43 562 491.43 562H226.55Z" fill="#aebbe6"/>
+<path d="M226.55 540H491.43Q495.43 540 495.43 544V558Q495.43 562 491.43 562H226.55Z" fill="#9ad6f9"/>
 <line x1="478.22" y1="551" x2="510.82" y2="551" stroke="#ffffff" stroke-width="5"/><line x1="478.22" y1="543" x2="478.22" y2="559" stroke="#ffffff" stroke-width="5"/><line x1="510.82" y1="543" x2="510.82" y2="559" stroke="#ffffff" stroke-width="5"/><line x1="478.22" y1="551" x2="510.82" y2="551" stroke="#131313" stroke-width="2"/><line x1="478.22" y1="544" x2="478.22" y2="558" stroke="#131313" stroke-width="2"/><line x1="510.82" y1="544" x2="510.82" y2="558" stroke="#131313" stroke-width="2"/>
 <text class="m" x="520.82" y="559" font-size="21">0.7200</text>
 <text class="s" x="28" y="597" font-size="23">Hybrid (RRF)</text>
-<path d="M226.55 578H498.12Q502.12 578 502.12 582V596Q502.12 600 498.12 600H226.55Z" fill="#6a80cf"/>
+<path d="M226.55 578H498.12Q502.12 578 502.12 582V596Q502.12 600 498.12 600H226.55Z" fill="#45a5e6"/>
 <line x1="485.54" y1="589" x2="517.21" y2="589" stroke="#ffffff" stroke-width="5"/><line x1="485.54" y1="581" x2="485.54" y2="597" stroke="#ffffff" stroke-width="5"/><line x1="517.21" y1="581" x2="517.21" y2="597" stroke="#ffffff" stroke-width="5"/><line x1="485.54" y1="589" x2="517.21" y2="589" stroke="#131313" stroke-width="2"/><line x1="485.54" y1="582" x2="485.54" y2="596" stroke="#131313" stroke-width="2"/><line x1="517.21" y1="582" x2="517.21" y2="596" stroke="#131313" stroke-width="2"/>
 <text class="m" x="527.21" y="597" font-size="21">0.7379</text>
 <text class="s" x="28" y="635" font-size="23">Hybrid + reranker</text>
-<path d="M226.55 616H503.46Q507.46 616 507.46 620V634Q507.46 638 503.46 638H226.55Z" fill="#1f3fa6"/>
+<path d="M226.55 616H503.46Q507.46 616 507.46 620V634Q507.46 638 503.46 638H226.55Z" fill="#1767a8"/>
 <line x1="491.06" y1="627" x2="522.47" y2="627" stroke="#ffffff" stroke-width="5"/><line x1="491.06" y1="619" x2="491.06" y2="635" stroke="#ffffff" stroke-width="5"/><line x1="522.47" y1="619" x2="522.47" y2="635" stroke="#ffffff" stroke-width="5"/><line x1="491.06" y1="627" x2="522.47" y2="627" stroke="#131313" stroke-width="2"/><line x1="491.06" y1="620" x2="491.06" y2="634" stroke="#131313" stroke-width="2"/><line x1="522.47" y1="620" x2="522.47" y2="634" stroke="#131313" stroke-width="2"/>
 <text class="m" x="532.47" y="635" font-size="21">0.7522</text>
 <text class="m" x="226.55" y="668" font-size="20" fill="#6f6f6f" text-anchor="middle">0</text>
@@ -83,15 +83,15 @@
 <line x1="305.98" y1="879" x2="323.2" y2="879" stroke="#ffffff" stroke-width="5"/><line x1="305.98" y1="871" x2="305.98" y2="887" stroke="#ffffff" stroke-width="5"/><line x1="323.2" y1="871" x2="323.2" y2="887" stroke="#ffffff" stroke-width="5"/><line x1="305.98" y1="879" x2="323.2" y2="879" stroke="#131313" stroke-width="2"/><line x1="305.98" y1="872" x2="305.98" y2="886" stroke="#131313" stroke-width="2"/><line x1="323.2" y1="872" x2="323.2" y2="886" stroke="#131313" stroke-width="2"/>
 <text class="m" x="333.2" y="887" font-size="21">0.2369</text>
 <text class="s" x="28" y="925" font-size="23">Dense</text>
-<path d="M226.55 906H366.25Q370.25 906 370.25 910V924Q370.25 928 366.25 928H226.55Z" fill="#aebbe6"/>
+<path d="M226.55 906H366.25Q370.25 906 370.25 910V924Q370.25 928 366.25 928H226.55Z" fill="#9ad6f9"/>
 <line x1="359.46" y1="917" x2="380.08" y2="917" stroke="#ffffff" stroke-width="5"/><line x1="359.46" y1="909" x2="359.46" y2="925" stroke="#ffffff" stroke-width="5"/><line x1="380.08" y1="909" x2="380.08" y2="925" stroke="#ffffff" stroke-width="5"/><line x1="359.46" y1="917" x2="380.08" y2="917" stroke="#131313" stroke-width="2"/><line x1="359.46" y1="910" x2="359.46" y2="924" stroke="#131313" stroke-width="2"/><line x1="380.08" y1="910" x2="380.08" y2="924" stroke="#131313" stroke-width="2"/>
 <text class="m" x="390.08" y="925" font-size="21">0.3848</text>
 <text class="s" x="28" y="963" font-size="23">Hybrid (RRF)</text>
-<path d="M226.55 944H358.67Q362.67 944 362.67 948V962Q362.67 966 358.67 966H226.55Z" fill="#6a80cf"/>
+<path d="M226.55 944H358.67Q362.67 944 362.67 948V962Q362.67 966 358.67 966H226.55Z" fill="#45a5e6"/>
 <line x1="352.03" y1="955" x2="372.01" y2="955" stroke="#ffffff" stroke-width="5"/><line x1="352.03" y1="947" x2="352.03" y2="963" stroke="#ffffff" stroke-width="5"/><line x1="372.01" y1="947" x2="372.01" y2="963" stroke="#ffffff" stroke-width="5"/><line x1="352.03" y1="955" x2="372.01" y2="955" stroke="#131313" stroke-width="2"/><line x1="352.03" y1="948" x2="352.03" y2="962" stroke="#131313" stroke-width="2"/><line x1="372.01" y1="948" x2="372.01" y2="962" stroke="#131313" stroke-width="2"/>
 <text class="m" x="382.01" y="963" font-size="21">0.3645</text>
 <text class="s" x="28" y="1001" font-size="23">Hybrid + reranker</text>
-<path d="M226.55 982H381.42Q385.42 982 385.42 986V1000Q385.42 1004 381.42 1004H226.55Z" fill="#1f3fa6"/>
+<path d="M226.55 982H381.42Q385.42 982 385.42 986V1000Q385.42 1004 381.42 1004H226.55Z" fill="#1767a8"/>
 <line x1="374.03" y1="993" x2="395.24" y2="993" stroke="#ffffff" stroke-width="5"/><line x1="374.03" y1="985" x2="374.03" y2="1001" stroke="#ffffff" stroke-width="5"/><line x1="395.24" y1="985" x2="395.24" y2="1001" stroke="#ffffff" stroke-width="5"/><line x1="374.03" y1="993" x2="395.24" y2="993" stroke="#131313" stroke-width="2"/><line x1="374.03" y1="986" x2="374.03" y2="1000" stroke="#131313" stroke-width="2"/><line x1="395.24" y1="986" x2="395.24" y2="1000" stroke="#131313" stroke-width="2"/>
 <text class="m" x="405.24" y="1001" font-size="21">0.4254</text>
 <text class="m" x="226.55" y="1034" font-size="20" fill="#6f6f6f" text-anchor="middle">0</text>

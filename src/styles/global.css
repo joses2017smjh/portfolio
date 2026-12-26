@@ -2308,8 +2308,24 @@ main.full {
 
 .project-outcome {
   padding: var(--space-3);
-  background: var(--surface);
-  border-left: 3px solid var(--blue);
+  /* a project with its own brand sets these two (see [slug].astro); every other page keeps the site's colours */
+  background: var(--project-wash, var(--surface));
+  border-left: 3px solid var(--project-accent, var(--blue));
+}
+
+/* A project's logo beside its title: the mark and the name read as one line, and wrap together on a phone. */
+.title-with-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.project-logo {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 12px;
+  image-rendering: pixelated;
 }
 
 .project-outcome h2 {

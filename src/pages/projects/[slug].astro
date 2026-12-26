@@ -31,6 +31,7 @@ const {
   paperStrip,
   diagram,
   keyFigure,
+  brand,
   links = [],
   demo,
   video,
@@ -70,7 +71,15 @@ for (const s of sections) {
 <Base title={`${title} — Jose Sanchez Gonzalez`} description={summary}>
   <ScrollRuler />
   <p class="meta"><a href={`/#${trackAnchor}`}>&larr; Selected work</a></p>
-  <h1>{title}</h1>
+  {
+    brand && (
+      <style
+        is:inline
+        set:html={`:root{--project-accent:${brand.accent};--project-wash:${brand.wash}}`}
+      />
+    )
+  }
+  <h1 class={brand ? "title-with-logo" : undefined}>{brand && <img class="project-logo" src={brand.logo} alt="" width="64" height="64" decoding="async" />}{brand ? <span>{title}</span> : title}</h1>
   <p class="detail-summary">{summary}</p>
   <nav class="project-links" aria-label="Project resources">
     {(technicalReadme || repo) && <a href={technicalReadme ?? `${repo}#readme`}>Technical README</a>}

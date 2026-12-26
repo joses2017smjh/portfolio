@@ -49,6 +49,15 @@ const projects = defineCollection({
         caption: z.string().max(160),
       })
       .optional(),
+    // A project's own mark and colours, opt-in: the logo sits beside the page title, and the accent and wash colour
+    // the "Result & current limits" box. Pages without it keep the site's blue and grey.
+    brand: z
+      .object({
+        logo: z.string(),
+        accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+        wash: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+      })
+      .optional(),
     // One chart shown open, right under "Result & current limits", for a
     // project whose headline result is a chart; everything else stays in the
     // collapsed details. It takes letter A, and section strips continue after.
