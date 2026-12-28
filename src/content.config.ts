@@ -87,6 +87,12 @@ const projects = defineCollection({
     // exists; poster is required with video (reduced-motion fallback).
     video: z.string().optional(),
     poster: z.string().optional(),
+    // A separately cut clip for the card, when the card wants a tighter
+    // edit than the detail page (the full take stays in `video`).
+    cardVideo: z.string().optional(),
+    // Portrait card clips letterbox in the wide card box; this zooms them
+    // to fill it. Wide clips must leave it off or they lose their edges.
+    cardZoom: z.boolean().default(false),
     image: z.string().optional(),
     // Two clips shown side by side inside the hero figure, both playing
     // at once (a good/bad pair reads better together than in sequence).
@@ -144,7 +150,7 @@ const projects = defineCollection({
       .max(8)
       .optional(),
     date: z.coerce.date(),
-    // Lower = earlier inside its track.
+    // Lower = earlier in the list (and lower figure number).
     order: z.number().int().nonnegative(),
     draft: z.boolean().default(false),
   })

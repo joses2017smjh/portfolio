@@ -8,15 +8,18 @@ import "../styles/global.css";
 // import LiquidCursor from "../components/LiquidCursor.astro";
 import { site } from "../site.config";
 import { resume } from "../resume.config";
+import StripCounter from "../components/StripCounter.astro";
 
 interface Props {
   title: string;
   description: string;
-  /** Wide pages (home, beyond) skip the centered column. */
+  /** Full-bleed pages (the panel homepage) skip the centered column. */
   full?: boolean;
+  /** Pages that place their own #demo-playback button pass false. */
+  demoToggle?: boolean;
 }
 
-const { title, description, full = false } = Astro.props;
+const { title, description, full = false, demoToggle = true } = Astro.props;
 const path = Astro.url.pathname;
 const current = (href: string) =>
   (href === "/" ? path === "/" : path.startsWith(href)) ? "page" : undefined;
@@ -74,11 +77,19 @@ const person = {
     <header class="site-header">
       <a href="/" aria-current={current("/")}>{site.name}</a>
       <nav aria-label="Site">
-        <a href={resume.links.pdf}>Résumé</a>
+        <a href="/#projects">Humanoid + hardware</a>
+        <a href="/#ai-software">RAG & agents</a>
+        <a href="/#vision-vla">Vision & VLA</a>
+        <a href={resume.links.pdf}>Resume</a>
         <a href={resume.links.linkedin}>LinkedIn</a>
-        <a href="https://github.com/joses2017smjh">GitHub</a>
+        <a href="/now" aria-current={current("/now")}>Now</a>
       </nav>
     </header>
+    {demoToggle && (
+      <div class="media-controls">
+        <button id="demo-playback" type="button" hidden>Pause demos</button>
+      </div>
+    )}
     <main id="main" class:list={{ full }}>
       <slot />
     </main>
@@ -89,34 +100,51 @@ const person = {
       </p>
     </footer>
 
+    <StripCounter />
 
-    {/* Clips play on their own only while visible, and only when motion is
-        welcome. Each has native controls; a clip the reader pauses stays paused. */}
+    {/* Videos autoplay only in-viewport and only when motion is welcome. */}
     <script>
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const pausedByScript = new WeakSet<HTMLVideoElement>();
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const { target, isIntersecting } of entries) {
-            const video = target as HTMLVideoElement;
-            if (isIntersecting) {
-              if (!reduced.matches && !video.dataset.held) video.play().catch(() => {});
-            } else if (!video.paused) {
-              pausedByScript.add(video);
-              video.pause();
-            }
-          }
-        },
-        { rootMargin: "100px" },
-      );
-      for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-loop]")) {
-        video.muted = true;
-        video.loop = true;
-        video.addEventListener("pause", () => {
-          if (!pausedByScript.delete(video)) video.dataset.held = "true";
+      const videos = document.querySelectorAll<HTMLVideoElement>("video[data-loop]");
+      const toggle = document.querySelector<HTMLButtonElement>("#demo-playback");
+      let autoplayEnabled = !reduced.matches;
+      const visible = new Set<HTMLVideoElement>();
+      const refresh = () => {
+        for (const v of videos) {
+          if (autoplayEnabled && visible.has(v)) v.play().catch(() => {});
+          else v.pause();
+        }
+        if (toggle) toggle.textContent = autoplayEnabled ? "Pause demos" : "Play demos";
+      };
+      if (videos.length > 0) {
+        if (toggle) {
+          toggle.hidden = false;
+          toggle.addEventListener("click", () => {
+            autoplayEnabled = !autoplayEnabled;
+            refresh();
+          });
+        }
+        reduced.addEventListener("change", () => {
+          autoplayEnabled = !reduced.matches;
+          refresh();
         });
-        video.addEventListener("play", () => delete video.dataset.held);
-        observer.observe(video);
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries) {
+              const v = target as HTMLVideoElement;
+              if (isIntersecting) visible.add(v);
+              else visible.delete(v);
+              refresh();
+            }
+          },
+          { rootMargin: "100px" },
+        );
+        for (const v of videos) {
+          v.muted = true;
+          v.loop = true;
+          io.observe(v);
+        }
+        refresh();
       }
     </script>
   </body>

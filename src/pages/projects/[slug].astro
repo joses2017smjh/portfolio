@@ -1,12 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Figure from "../../components/Figure.astro";
-import FigureStrip from "../../components/FigureStrip.astro";
+import DemoFigure from "../../components/DemoFigure.astro";
+import DemoGrid from "../../components/DemoGrid.astro";
+import "../../styles/project-page.css";
 import { render } from "astro:content";
 import { sortedProjects } from "../../lib/projects";
 
 export async function getStaticPaths() {
-  const projects = await sortedProjects();
+  // Previous and next follow the homepage from top to bottom.
+  const tracks = ["humanoid", "hardware", "rag", "vision", "coursework"];
+  const position = (p: { data: { track: string } }) => tracks.indexOf(p.data.track);
+  const projects = (await sortedProjects()).sort((a, b) => position(a) - position(b));
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: { project, previous: projects[i - 1], next: projects[i + 1] },
@@ -40,7 +44,7 @@ const inBody = (href: string) => [`(${href})`, `"${href}"`].some((s) => project.
 const records = links.filter((l) => !inBody(l.href));
 ---
 
-<Base title={`${title} — Jose Sanchez Gonzalez`} description={summary}>
+<Base title={`${title} — Jose Sanchez Gonzalez`} description={summary} demoToggle={false}>
   <article class="project-page">
     {brand && <style is:inline set:html={`:root{--project-accent:${brand.accent}}`} />}
     <h1 class={brand ? "title-with-logo" : undefined}>
@@ -53,7 +57,7 @@ const records = links.filter((l) => !inBody(l.href));
     </nav>
     <p>{summary}</p>
 
-    <Figure video={video} poster={poster} image={image} pair={pair} alt={alt} caption={figcaption} eager />
+    <DemoFigure video={video} poster={poster} image={image} pair={pair} alt={alt} caption={figcaption} eager />
 
     <section class="project-outcome" aria-labelledby="result-title">
       <h2 id="result-title">Result and limits</h2>
@@ -61,7 +65,7 @@ const records = links.filter((l) => !inBody(l.href));
     </section>
 
     {keyFigure && (
-      <figure class="figure key-figure">
+      <figure class="demo-figure key-figure">
         <a href={keyFigure.image}>
           <picture>
             {keyFigure.narrow && (
@@ -86,7 +90,7 @@ const records = links.filter((l) => !inBody(l.href));
     {diagram && (
       <>
         <h2>Architecture</h2>
-        <figure class="figure">
+        <figure class="demo-figure">
           <a href={diagram.image}><img src={diagram.image} alt={diagram.alt} loading="lazy" decoding="async" /></a>
           <figcaption>{diagram.caption}</figcaption>
         </figure>
@@ -97,14 +101,14 @@ const records = links.filter((l) => !inBody(l.href));
       <>
         <h2>{section.heading}</h2>
         {section.body && <p>{section.body}</p>}
-        {section.figures && section.figures.length > 0 && <FigureStrip items={section.figures} />}
+        {section.figures && section.figures.length > 0 && <DemoGrid items={section.figures} />}
       </>
     ))}
 
     {gallery.length > 0 && (
       <>
         <h2>Figures</h2>
-        <FigureStrip items={gallery} />
+        <DemoGrid items={gallery} />
       </>
     )}
 
@@ -124,4 +128,34 @@ const records = links.filter((l) => !inBody(l.href));
       {next && <a class="pager-next" href={`/projects/${next.id}`}><span>Next</span>{next.data.card.title}</a>}
     </nav>
   </article>
+
+  {/* Clips play on their own only while visible, and only when motion is
+      welcome. Each has native controls; a clip the reader pauses stays paused. */}
+  <script>
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pausedByScript = new WeakSet<HTMLVideoElement>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const video = target as HTMLVideoElement;
+          if (isIntersecting) {
+            if (!reduced.matches && !video.dataset.held) video.play().catch(() => {});
+          } else if (!video.paused) {
+            pausedByScript.add(video);
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "100px" },
+    );
+    for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-demo]")) {
+      video.muted = true;
+      video.loop = true;
+      video.addEventListener("pause", () => {
+        if (!pausedByScript.delete(video)) video.dataset.held = "true";
+      });
+      video.addEventListener("play", () => delete video.dataset.held);
+      observer.observe(video);
+    }
+  </script>
 </Base>

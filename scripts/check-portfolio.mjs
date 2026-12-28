@@ -10,55 +10,56 @@ const dist = join(root, "dist");
 const readPage = (path) => readFileSync(join(dist, path, "index.html"), "utf8");
 const plain = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const home = readPage("");
-const count = (html, pattern) => (html.match(pattern) ?? []).length;
-
-// The homepage is an index: one grid of projects, each a picture, its tools and its title.
-const order = [
-  "bhl-robustness-ladder", "humanoid-navigation", "language-guided-manipulation", "berkeley-humanoid-vr",
-  "metanavit", "agentic-soccer-mcp",
-  "depth-estimation-robotic-pruning", "isaac-pruning-workflow", "isaac-folding",
-  "dom-math-transformer", "point-cloud-classification",
-];
-const cards = [...home.matchAll(/class="project-card" href="\/projects\/([^"]+)"/g)].map((m) => m[1]);
-assert.deepEqual(cards, order, "Homepage projects must stay complete and in the requested order");
-for (const slug of order) {
-  assert.ok(existsSync(join(dist, "projects", slug, "index.html")), `Missing project page: ${slug}`);
-  assert.ok(existsSync(join(dist, "media/thumbs", `${slug}.jpg`)), `Missing thumbnail: ${slug}`);
+const section = (id) => home.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1];
+const humanoid = section("projects");
+const rag = section("ai-software");
+const vision = section("vision-vla");
+const hero = section("about");
+assert.ok(humanoid, "Combined humanoid and hardware section must exist");
+assert.ok(rag, "RAG & Agents row must exist");
+assert.ok(vision, "Computer Vision & VLA row must exist");
+assert.ok(home.indexOf(humanoid) < home.indexOf(rag) && home.indexOf(rag) < home.indexOf(vision), "Featured rows must stay in the requested order");
+assert.ok(hero, "Role-focused hero must exist");
+for (const [track, slugs] of [
+  [humanoid, ["bhl-robustness-ladder", "humanoid-navigation", "language-guided-manipulation"]],
+  [rag, ["metanavit", "agentic-soccer-mcp"]],
+  [vision, ["isaac-folding", "isaac-pruning-workflow", "depth-estimation-robotic-pruning"]],
+]) {
+  assert.equal((track.match(/class="project-title"/g) ?? []).length, slugs.length, "Unexpected number of case studies in track");
+  for (const slug of slugs) {
+    assert.ok(track.includes(`/projects/${slug}`), `Missing project in its track: ${slug}`);
+    assert.ok(existsSync(join(dist, "projects", slug, "index.html")));
+  }
 }
-// Keep it short. Detail belongs on the project pages.
-const homeBody = home.slice(home.indexOf("<body"));
-const homeLinks = count(homeBody, /<a [^>]*href=/g);
-const homeWords = plain(homeBody.replace(/<script[\s\S]*?<\/script>/g, " ")).trim().split(" ").length;
-assert.ok(homeLinks <= 20, `Homepage has ${homeLinks} links; the limit is 20`);
-assert.ok(homeWords <= 230, `Homepage has ${homeWords} words; the limit is 230`);
-// Older links, the résumé and the README point at these addresses.
-for (const id of ["projects", "simulation", "hardware", "beyond", "ai-software", "vision-vla", "coursework", "education", "about", "resume", "contact"]) {
-  assert.equal(count(home, new RegExp(`id="${id}"`, "g")), 1, `Homepage anchor must exist once: ${id}`);
+for (const href of ["#projects", "#ai-software", "#vision-vla", "/resume.pdf"]) {
+  assert.ok(hero.includes(`href="${href}"`), `Missing direct hero entry point: ${href}`);
 }
-for (const href of ["/resume.pdf", "https://www.linkedin.com/in/jose-j-sanchez-gonzalez/", "https://github.com/joses2017smjh"]) {
-  assert.ok(home.includes(`href="${href}"`), `Missing header link: ${href}`);
+assert.ok(!rag.includes("/projects/dom-math-transformer") && !rag.includes("/projects/point-cloud-classification"), "RAG projects must remain distinct from coursework");
+assert.ok(section("hardware").includes("/projects/berkeley-humanoid-vr"), "Keep the physical VR control case study accessible from Hardware");
+assert.ok(home.indexOf(humanoid) < home.indexOf(section("hardware")) && home.indexOf(section("hardware")) < home.indexOf(rag), "Physical robotics must follow the humanoid cards before RAG");
+for (const media of ["/media/humanoid-vr/quest-vr-teleop.mp4", "/media/humanoid/26-fully-built-movement.jpg", "/media/humanoid-vr/supported-leg-motion.mp4"]) {
+  assert.ok(section("hardware").includes(media), `Missing physical robotics media: ${media}`);
 }
-// These class names are built in code, so a stylesheet cleanup can miss them.
-const css = home + readdirSync(join(dist, "_astro")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(dist, "_astro", f), "utf8")).join("\n");
-const builtNames = [...(readPage("now") + readPage("projects/isaac-folding")).matchAll(/\b(shot-\d+|pair-fail)\b/g)].map((m) => m[1]);
-assert.ok(builtNames.includes("shot-0") && builtNames.includes("pair-fail"), "The photo switcher and the failed-run frame must stay");
-for (const name of new Set(builtNames)) assert.match(css, new RegExp(`\\.${name}\\b`), `No style for .${name}`);
-for (const slug of order) {
+assert.ok(humanoid.includes("/projects/berkeley-humanoid-vr"), "Physical hardware must be grouped with humanoid simulation");
+assert.ok(home.includes('href="https://www.linkedin.com/in/jose-j-sanchez-gonzalez/">LinkedIn</a>'), "LinkedIn tab must use the current profile URL");
+assert.ok(section("hardware").includes("passthrough is missing from this Quest recording"), "The AR recording limitation must appear beside Figure 9");
+const vr = readPage("projects/berkeley-humanoid-vr");
+// Project pages: every section open, one short row of links, and a style for the failed-run frame,
+// whose class name is built in code.
+for (const slug of readdirSync(join(dist, "projects"))) {
   const html = readPage(`projects/${slug}`);
   assert.ok(!html.includes("<details"), `Project sections must stay open: ${slug}`);
   const row = html.match(/<nav class="project-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
-  assert.ok(count(row, /<a /g) >= 1 && count(row, /<a /g) <= 3, `One to three resource links: ${slug}`);
+  const links = (row.match(/<a /g) ?? []).length;
+  assert.ok(links >= 1 && links <= 3, `One to three resource links: ${slug}`);
 }
+const styles = readdirSync(join(dist, "_astro")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(dist, "_astro", f), "utf8")).join("\n");
+assert.ok(readPage("projects/isaac-folding").includes("demo-fail") && (styles + readPage("projects/isaac-folding")).includes(".demo-fail"), "The failed run must keep its red frame");
 
-const vr = readPage("projects/berkeley-humanoid-vr");
-for (const media of ["/media/humanoid-vr/quest-vr-teleop.mp4", "/media/humanoid/26-fully-built-movement.jpg", "/media/humanoid-vr/supported-leg-motion.mp4"]) {
-  assert.ok(vr.includes(media), `Missing physical robotics media: ${media}`);
-}
-assert.ok(vr.includes("this Quest recording omits it"), "The AR recording limitation must appear beside the clip");
-assert.ok(vr.includes("/beyond/humanoid"), "The build log must stay linked from the hardware project");
 const vrPanelNames = ["developer-mode.jpg", "sensor-diagnostics.jpg", "calibration-onshape.jpg"];
 const vrPanelPositions = vrPanelNames.map((name) => vr.indexOf(name));
 assert.ok(vrPanelPositions.every((position, index) => position >= 0 && (index === 0 || position > vrPanelPositions[index - 1])), "VR panels must show developer mode, sensor diagnostics, then calibration / Onshape");
+assert.ok(home.includes("/media/humanoid-vr/operator-dashboard.jpg"), "The front-page operator overview must be inspectable as a still frame");
 
 const bhl = plain(readPage("projects/bhl-robustness-ladder"));
 for (const evidence of ["0/360", "77/360", "R1HO", "30/30", "9/9", "one selected R1H-s2 parent", "180/180", "19/180", "simulation results, not hardware validation", "learned locomotion has not transferred to hardware", "retracted"]) {
@@ -114,4 +115,4 @@ for (const page of pages) {
     mediaReferences += 1;
   }
 }
-console.log(`Portfolio checks passed: ${order.length} projects, homepage ${homeLinks} links and ${homeWords} words, anchors, evidence boundaries, ${pages.length} pages, ${mediaReferences} local media references.`);
+console.log(`Portfolio checks passed: 3 humanoid + 2 RAG/agents + 3 vision/VLA projects, hero entry points, hardware access, evidence boundaries, ${pages.length} pages, ${mediaReferences} local media references.`);

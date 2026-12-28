@@ -1,0 +1,169 @@
+/* The project pages: title, tools, links, demo, then every section in the open.
+   Loaded by src/pages/projects/[slug].astro only, so the homepage never sees it. */
+.project-page h1,
+.project-page h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--text);
+}
+
+.project-page h1 {
+  font-size: 1.75rem;
+  margin: 0 0 var(--space-1);
+}
+
+.project-page h2,
+.project-page .prose h2 {
+  font-size: 1.25rem;
+  margin: var(--space-4) 0 var(--space-1);
+}
+
+.project-tools {
+  color: var(--dim);
+}
+
+main:has(> .project-page) {
+  max-width: 50rem;
+  padding-block: var(--space-4);
+}
+
+/* the footer takes the page's column */
+body:has(.project-page) .site-footer {
+  max-width: 50rem;
+}
+
+.project-page p,
+.project-page li {
+  max-width: none;
+  font-size: var(--text-md);
+}
+
+.project-page .project-links {
+  margin: 0 0 var(--space-3);
+}
+
+.project-outcome {
+  margin-top: var(--space-4);
+  padding-left: var(--space-2);
+  /* a project with its own brand sets this colour (see [slug].astro) */
+  border-left: 3px solid var(--project-accent, var(--blue));
+}
+
+.project-page .project-outcome h2 {
+  margin-top: 0;
+}
+
+.project-outcome p {
+  margin-bottom: 0;
+}
+
+.project-page .project-records {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  color: var(--dim);
+}
+
+.project-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--hairline);
+}
+
+.project-pager a {
+  text-decoration: none;
+}
+
+.project-pager a:hover {
+  text-decoration: underline;
+}
+
+.project-pager span {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--dim);
+}
+
+.project-pager .pager-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------------------------------------------------------------------------
+   Figures — a picture or a clip with a plain caption
+   --------------------------------------------------------------------------- */
+.demo-figure {
+  margin: var(--space-3) 0;
+}
+
+.demo-figure img,
+.demo-figure video {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+
+/* Never crop footage: a portrait clip keeps its shape inside the frame. */
+.demo-figure video {
+  max-height: min(38rem, 80vh);
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.demo-figure figcaption {
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--dim);
+  margin-top: var(--space-1);
+}
+
+.demo-grid .demo-figure {
+  margin: 0;
+}
+
+.demo-grid {
+  display: grid;
+  gap: var(--space-3) var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+/* two clips sharing one frame, both running at once */
+.demo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+@media (min-width: 40rem) {
+  .demo-grid-two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .demo-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The label is not decoration: colour alone would hide which run failed. */
+.demo-tag {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--dim);
+}
+
+/* `demo-fail` is built in DemoFigure.astro from the outcome field */
+.demo-fail video,
+.demo-fail img {
+  border: 2px solid var(--red);
+}
+
+.demo-fail .demo-tag {
+  color: var(--red);
+}

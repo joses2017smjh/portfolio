@@ -196,8 +196,17 @@ a:focus-visible {
   color: var(--blue);
 }
 
+/* section indicator: the rectangle you're on, in that rectangle's accent */
+.site-header nav a[data-here="blue"] {
+  color: var(--blue);
+}
+
+.site-header nav a[data-here="red"] {
+  color: var(--red);
+}
+
 .site-footer {
-  max-width: 72rem;
+  max-width: var(--measure);
   margin-inline: auto;
   width: 100%;
   padding: var(--space-3) var(--space-2);
@@ -221,252 +230,750 @@ a:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
-   Homepage — one line of introduction, then a grid of projects
+   Link row (GitHub / LinkedIn / Email / Resume)
    --------------------------------------------------------------------------- */
-/* The site header is 72rem with side padding, so this width lines the edges up. */
-.home {
-  max-width: calc(72rem - 2 * var(--space-2));
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  list-style: none;
+}
+
+.link-row a {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.file-type {
+  font-family: var(--font-mono);
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------------------------------------------------------------------------
+   Recruiter homepage — long page, not the older horizontal panels
+   --------------------------------------------------------------------------- */
+.portfolio-home {
+  max-width: 72rem;
   margin-inline: auto;
-  padding: var(--space-4) 0;
+  padding-inline: var(--space-2);
 }
 
-.home h1,
-.home h2,
-.project-page h1,
-.project-page h2 {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--text);
-}
-
-.home h1,
-.project-page h1 {
-  font-size: 1.75rem;
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
   margin: 0 0 var(--space-1);
 }
 
-.home h2,
-.project-page h2 {
-  font-size: 1.25rem;
-  margin: var(--space-4) 0 var(--space-1);
+.portfolio-hero {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
 }
 
-.home p {
-  font-size: var(--text-md);
+.hero-copy {
+  min-width: 0;
 }
 
-.home-intro p {
+.portfolio-hero h1 {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  max-width: 34ch;
+  margin-bottom: var(--space-2);
+}
+
+.hero-role {
+  color: var(--dim);
+  margin-bottom: var(--space-2);
+}
+
+.hero-intro {
+  max-width: 42rem;
+}
+
+.hero-actions {
+  margin-top: var(--space-2);
+}
+
+.button-link {
+  color: var(--bg);
+  background: var(--text);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 2px;
+}
+
+.button-link:hover {
+  color: var(--bg);
+  background: var(--red);
+  text-decoration: none;
+}
+
+.button-secondary {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.work-section,
+.about-work,
+.beyond-teaser,
+.contact-block {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.section-heading {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.section-heading :is(h2, h3) {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.section-heading p {
   color: var(--dim);
   margin: 0;
 }
 
-.home [id],
-.project-page [id] {
-  scroll-margin-top: var(--space-2);
+/* A heading plus its copy-link icon (SectionLink), side by side. The
+   wrapper carries the spacing so the icon centers on the heading text. */
+.heading-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.education-overview .heading-line {
+  margin-bottom: 0.75rem;
+}
+
+.education-overview .heading-line h2,
+.group-heading .project-group-title {
+  margin: 0;
+}
+
+.group-heading {
+  margin-bottom: var(--space-3);
+}
+
+.section-link {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--faint);
+  border-radius: 2px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.section-link:hover,
+.section-link:focus-visible,
+.section-link[data-copied] {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.section-link svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.section-link-tip {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.15rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.section-link[data-copied] .section-link-tip {
+  opacity: 1;
+}
+
+/* An old anchor kept so earlier shared links still land on the same spot. */
+.anchor-alias {
+  display: block;
+  scroll-margin-top: var(--space-4);
 }
 
 .project-grid {
   list-style: none;
-  margin: var(--space-2) 0 0;
   padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
-.project-card {
-  display: block;
+.project-grid > li {
+  min-width: 0;
+}
+
+.project-grid > li > article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.project-grid .figure {
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+}
+
+.project-grid .project-title {
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.project-grid .project-links {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  gap: var(--space-2);
+}
+
+.project-evidence {
+  font-size: var(--text-base);
   color: var(--text);
-  text-decoration: none;
+  margin-bottom: var(--space-2);
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--hairline);
 }
 
-.project-card img {
+.supporting-projects {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.supporting-projects h3 {
+  font-size: var(--text-md);
+}
+
+.supporting-projects p {
+  margin-bottom: var(--space-1);
+  color: var(--dim);
+}
+
+.beyond-teaser {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.beyond-teaser img {
   width: 100%;
   border: 1px solid var(--hairline);
 }
 
-.project-card .project-tools {
-  display: block;
-  margin-top: var(--space-1);
+.hardware-showcase {
+  display: grid;
+  gap: var(--space-3);
 }
 
-.project-card .project-title {
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.3;
+.project-group-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.hardware-section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.hardware-demo,
+.hardware-copy {
+  min-width: 0;
+}
+
+.hardware-demo .figure {
   margin: 0;
 }
 
-.project-card:hover .project-title {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.hardware-dashboard-link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
 }
 
-.project-tools {
-  font-size: var(--text-base);
+.hardware-copy h4 {
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-1);
+}
+
+.education-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* The education timeline sits on its own panel, apart from the intro. */
+.education-overview {
+  --panel: var(--surface);
+  min-width: 0;
+  padding: var(--space-2);
+  background: var(--panel);
+  border-radius: 4px;
+}
+
+.education-overview h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Centered rail: dates and entries swap sides on every row. */
+.education-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-1);
+  padding-bottom: 0.7rem;
+}
+
+.education-timeline > li:last-child {
+  padding-bottom: 0;
+}
+
+/* The line runs through the middle column. */
+.education-timeline > li::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--text) 15%, transparent);
+}
+
+.education-timeline > li:first-child::after {
+  top: 0.45rem;
+}
+
+.education-timeline > li:last-child::after {
+  bottom: auto;
+  height: 0.45rem;
+}
+
+.education-timeline > li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.25rem;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--panel, var(--bg));
+}
+
+.education-timeline time {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.education-timeline > li > div {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.education-timeline > li:nth-child(even) time {
+  grid-column: 3;
+  text-align: left;
+}
+
+.education-timeline > li:nth-child(even) > div {
+  grid-column: 1;
+  text-align: right;
+}
+
+.education-timeline h3 {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.education-timeline p,
+.education-timeline ul {
+  margin: 0;
+  padding: 0;
   color: var(--dim);
+  list-style: none;
+  font-size: 0.6875rem;
+  line-height: 1.35;
 }
 
-@media (max-width: 56rem) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Roles (tutor, researcher, teaching assistant) read as the experience. */
+.education-timeline strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Graduations close each degree: ringed dot, accent label, and room around them. */
+.education-timeline > li:has(+ .graduation) {
+  padding-bottom: 1.1rem;
+}
+
+.education-timeline > li.graduation:not(:last-child) {
+  padding-bottom: 1.5rem;
+}
+
+.education-timeline > li.graduation::before {
+  top: 0.1rem;
+  width: 11px;
+  height: 11px;
+  box-shadow: 0 0 0 2px var(--panel, var(--bg)), 0 0 0 4px color-mix(in srgb, var(--blue) 30%, transparent);
+}
+
+.education-timeline > li.graduation time {
+  font-size: var(--text-xs);
+  color: var(--blue);
+}
+
+.education-timeline .graduation-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.education-timeline > li.graduation h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.education-timeline > li.graduation h3 + p {
+  font-size: var(--text-sm);
+}
+
+.resume-updated {
+  margin: var(--space-1) 0 0;
+}
+
+.resume-downloads {
+  margin-top: var(--space-2);
+  gap: var(--space-1) var(--space-2);
+}
+
+@media (min-width: 64rem) {
+  /* The intro centers on the timeline panel, which sits close to the header. */
+  .portfolio-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    padding-top: var(--space-2);
+  }
+
+  .education-overview {
+    padding: 1.25rem var(--space-2);
   }
 }
 
 @media (max-width: 34rem) {
+  .education-timeline > li.graduation h3 + p {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 26rem) {
+  .education-timeline time {
+    white-space: normal;
+  }
+}
+
+.hardware-intro {
+  color: var(--dim);
+}
+
+.hardware-actions {
+  margin-bottom: var(--space-3);
+}
+
+.hardware-build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.hardware-build-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.hardware-build-frame {
+  display: grid;
+  place-items: center;
+  height: clamp(13rem, 22vw, 18rem);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hardware-build-frame img,
+.hardware-build-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hardware-build-grid figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--faint);
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 56rem) {
+  .hardware-showcase {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.contact-block h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 var(--space-2);
+}
+
+.contact-address {
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 48rem) {
+  .section-heading {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+  }
+
+  .beyond-teaser {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: start;
+  }
+
+  .supporting-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Project page — title, tools, links, demo, then every section in the open
-   --------------------------------------------------------------------------- */
-main:has(> .project-page) {
-  max-width: 50rem;
-  padding-block: var(--space-4);
-}
-
-/* the header and footer take the page's column */
-body:has(.project-page) :is(.site-header, .site-footer) {
-  max-width: 50rem;
-}
-
-.project-page p,
-.project-page li {
-  max-width: none;
-  font-size: var(--text-md);
-}
-
-.project-page .project-links {
-  margin: 0 0 var(--space-3);
-}
-
-.project-outcome {
-  margin-top: var(--space-4);
-  padding-left: var(--space-2);
-  /* a project with its own brand sets this colour (see [slug].astro) */
-  border-left: 3px solid var(--project-accent, var(--blue));
-}
-
-.project-outcome h2 {
-  margin-top: 0;
-}
-
-.project-outcome p {
-  margin-bottom: 0;
-}
-
-.project-page .project-records {
-  margin-top: var(--space-4);
-  font-size: var(--text-base);
-  color: var(--dim);
-}
-
-.project-pager {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--hairline);
-}
-
-.project-pager a {
-  text-decoration: none;
-}
-
-.project-pager a:hover {
-  text-decoration: underline;
-}
-
-.project-pager span {
-  display: block;
-  font-size: var(--text-sm);
-  color: var(--dim);
-}
-
-.project-pager .pager-next {
-  margin-left: auto;
-  text-align: right;
-}
-
-/* ---------------------------------------------------------------------------
-   Figures — a picture or a clip with a plain caption
+   The figure system — every visual is a numbered figure
    --------------------------------------------------------------------------- */
 .figure {
   margin: var(--space-3) 0;
 }
 
-.figure img,
-.figure video {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--hairline);
+.figure-rule {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
-/* Never crop footage: a portrait clip keeps its shape inside the frame. */
-.figure video {
-  max-height: min(38rem, 80vh);
+.figure-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.figure-rule::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+  transform: translateY(-0.25em);
+}
+
+.figure-media {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+/* Never crop footage: a portrait clip keeps its own shape and sits on the
+   surface ground rather than being cut to a landscape box. */
+.figure-media video {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+
+/* On detail pages a lone hero clip hugs its native proportions — no
+   letterbox bars, no cropping. Paired clips and strip items keep their
+   own boxes. (Homepage carousel media is sized by the panel.) */
+main:not(.full) > .figure > .figure-media:has(> video):not(.figure-pair) {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+main:not(.full) > .figure > .figure-media:has(> video):not(.figure-pair) video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(38rem, 75vh);
+}
+
+/* contain, not cover: architecture diagrams and charts must never crop */
+.figure-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--space-1);
+}
+
+/* two clips sharing one frame, both running at once, split by a hairline */
+.figure-media.figure-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  column-gap: 1px;
+  background: var(--hairline);
+}
+
+/* Demo clips are authored at their own proportions — portrait for the
+   point clouds, tall for the DoM decodes. Let those frames follow the
+   asset instead of forcing 16:9, which would letterbox them down to
+   nothing. Still images (charts, diagrams) keep the uniform box. */
+main:not(.full) .figure-pair:has(video) {
+  aspect-ratio: auto;
+}
+
+.figure-pair img {
+  background: var(--surface);
+  padding: 0;
+}
+
+/* Each half of a pair is its own frame so an outcome can be marked on it.
+   The clips keep their native proportions; the wrapper only positions the
+   label and carries the border. */
+.pair-item {
+  position: relative;
+  display: grid;
+  min-width: 0;
   background: var(--surface);
 }
 
-.figure figcaption {
-  font-size: var(--text-base);
-  line-height: 1.5;
-  color: var(--dim);
-  margin-top: var(--space-1);
-}
-
-.figure-grid .figure {
-  margin: 0;
-}
-
-.figure-grid {
-  display: grid;
-  gap: var(--space-3) var(--space-2);
-  margin: var(--space-2) 0 var(--space-3);
-}
-
-/* two clips sharing one frame, both running at once */
-.figure-pair {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-1);
-}
-
-@media (min-width: 40rem) {
-  .figure-grid-two {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 40rem) {
-  .figure-pair {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* The label is not decoration: colour alone would hide which run failed. */
-.pair-tag {
+/* height:100% matches what these elements had before they were wrapped:
+   the two halves of a pair are stretched to a common row height, and each
+   clip is contained inside its half. Letting them size to their own
+   aspect instead leaves a gap under the shorter one, which is visible on
+   any pair mixing a portrait still with a wide clip. */
+.pair-item > video,
+.pair-item > img {
   display: block;
-  font-size: var(--text-sm);
-  color: var(--dim);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-/* `pair-fail` is built in Figure.astro from the outcome field */
-.pair-fail video,
-.pair-fail img {
-  border: 2px solid var(--red);
+/* A failed run is framed in red. The frame is inset, so it never shifts
+   the grid, and it sits alongside the text label below rather than
+   carrying the meaning by itself. */
+.pair-fail {
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.pair-tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  background: var(--bg);
+  padding: 0.2em 0.55em;
+  border-top: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
 }
 
 .pair-fail .pair-tag {
   color: var(--red);
+  border-color: var(--red);
+}
+
+.figure figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  margin-top: var(--space-1);
 }
 
 /* ---------------------------------------------------------------------------
@@ -474,6 +981,28 @@ body:has(.project-page) :is(.site-header, .site-footer) {
    --------------------------------------------------------------------------- */
 /* Horizontal snap-scrolling strip of project cards inside the Projects
    panel, bleeding to the panel's edges. */
+.project-carousel {
+  list-style: none;
+  margin: var(--space-3) calc(-1 * var(--space-3)) 0;
+  padding: 0 var(--space-3) var(--space-2);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(88vw, 48rem);
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+.project-carousel > li {
+  scroll-snap-align: center;
+  min-height: 0;
+}
+
+.project-carousel .figure {
+  margin-top: 0;
+}
 
 /* When the media is a link, the picture is the click target — the caption
    below it is plain text. */
@@ -485,6 +1014,63 @@ a.figure-media {
 a.figure-media:hover {
   border-color: var(--blue);
   box-shadow: 0 2px 12px rgba(31, 63, 166, 0.16);
+}
+
+/* The projects rectangle never scrolls vertically: the header keeps its
+   size, each card gives the leftover height to its figure, and the only
+   travel is side to side. */
+.panel#projects {
+  display: flex;
+  flex-direction: column;
+  overflow-y: hidden;
+  /* no heading here (the nav marks the section), so the cards take the
+     space the label used to hold */
+  padding-top: var(--space-3);
+}
+
+.panel#projects .project-carousel {
+  margin-top: var(--space-1);
+}
+
+.panel#projects .panel-inner {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.panel#projects .project-carousel {
+  flex: 1;
+  min-height: 0;
+}
+
+.project-carousel article {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.project-carousel .figure {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-bottom: var(--space-2);
+  overflow: hidden;
+}
+
+.project-carousel .figure-media {
+  flex: 1;
+  min-height: 4rem;
+  aspect-ratio: auto;
+}
+
+/* Opt-in card zoom. A portrait clip letterboxes badly in the wide card
+   box, so `cardZoom: true` blows it up until the top and bottom 17% fall
+   outside the frame (the middle 66%, so scale = 1/0.66). Wide clips must
+   never get this — it would eat their edges — so the default is no zoom.
+   The detail page always shows the whole thing uncropped. */
+.project-carousel > li.card-zoom .figure-media video {
+  transform: scale(1.5152);
 }
 
 /* "1 of 3" under a strip that actually overflows. */
@@ -528,6 +1114,38 @@ a.figure-media:hover {
   .strip-dots i {
     transition: none;
   }
+}
+
+/* cards keep the FIG. rule but not the caption line — the caption lives
+   on the detail page; here the picture itself is the link */
+.project-carousel .figure figcaption {
+  display: none;
+}
+
+.project-carousel .project-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: var(--space-1);
+}
+
+.project-carousel .project-links {
+  margin-top: var(--space-1);
+}
+
+/* title ——— year rows with a hairline leader */
+.project-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.project-row .leader {
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+  transform: translateY(-0.22em);
 }
 
 .project-title {
@@ -676,6 +1294,12 @@ a.tile:hover .tile-title {
   grid-template-columns: 1fr;
   gap: 1px;
   overflow: hidden;
+}
+
+/* two clips share the frame, side by side */
+.tile-split .tile-media {
+  grid-template-columns: 1fr 1fr;
+  background: var(--hairline);
 }
 
 .tile-media img,
@@ -849,9 +1473,41 @@ a.tile:hover .tile-title {
   margin-top: var(--space-1);
 }
 
+
+/* homepage Beyond panel: a preview of the Beyond programming page, click to open */
+.outside-preview {
+  display: block;
+  margin: 0 0 var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(19, 19, 19, 0.07);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.outside-preview:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 20px rgba(31, 63, 166, 0.16);
+}
+
+.outside-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* ---------------------------------------------------------------------------
    Build log — the humanoid build, step by step, scrolled sideways
    --------------------------------------------------------------------------- */
+.buildlog-title {
+  margin-top: 0;
+}
+
+.buildlog-status {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: var(--space-3);
+}
 
 .buildlog {
   list-style: none;
@@ -914,6 +1570,11 @@ a.tile:hover .tile-title {
   display: none;
 }
 
+.prose h2 {
+  /* markdown headings match the site's section labels */
+  margin-top: var(--space-5);
+}
+
 .prose h3 {
   margin-top: var(--space-3);
 }
@@ -961,14 +1622,125 @@ a.tile:hover .tile-title {
 }
 
 /* ---------------------------------------------------------------------------
-   Wide pages (home, beyond)
+   Big rectangles — the homepage is four full-height panels paged
+   horizontally: About | Projects | Beyond programming | Resume
    --------------------------------------------------------------------------- */
 main.full {
   max-width: none;
   padding: var(--space-2);
 }
 
+.panels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(92vw, 72rem);
+  gap: var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  height: calc(100svh - 9rem);
+  min-height: 28rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+}
+
+.panel {
+  scroll-snap-align: center;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background-color: var(--bg);
+  background-repeat: no-repeat;
+  padding: var(--space-4) var(--space-3);
+  position: relative;
+}
+
+/* Whisper-quiet background motifs, one per rectangle, alternating
+   blue/red and themed to the panel's content. */
+/* 01 About — ripples (perception), blue, ~40% */
+.panel:nth-of-type(1) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%231f3fa6' stroke-width='3.5'%3E%3Ccircle cx='100' cy='100' r='30' stroke-opacity='.14'/%3E%3Ccircle cx='100' cy='100' r='55' stroke-opacity='.11'/%3E%3Ccircle cx='100' cy='100' r='80' stroke-opacity='.08'/%3E%3Ccircle cx='100' cy='100' r='96' stroke-opacity='.05'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: right -8% top -8%;
+  background-size: 40% auto;
+}
+
+/* 02 Projects — point-cloud dot grid, red, ~25% */
+.panel:nth-of-type(2) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3Cpattern id='p' width='24' height='24' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='5' cy='5' r='3.4' fill='%23a31621' fill-opacity='.12'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23p)'/%3E%3C/svg%3E");
+  background-position: left 4% bottom 6%;
+  background-size: 25% auto;
+}
+
+/* 03 Beyond — robot joint, blue, ~70% */
+.panel:nth-of-type(3) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%231f3fa6' stroke-opacity='.09' stroke-width='3.5'%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='14'/%3E%3Cpath d='M100 20v40M100 140v40M20 100h40M140 100h40M44 44l28 28M156 44l-28 28M44 156l28-28M156 156l-28-28'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: right -12% center;
+  background-size: 70% auto;
+}
+
+/* 04 Resume — ruled document lines, red, ~40% */
+.panel:nth-of-type(4) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 200'%3E%3Cg stroke='%23a31621' stroke-opacity='.10' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M20 30h120M20 55h120M20 80h88M20 105h120M20 130h72'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: left 6% top 4%;
+  background-size: 40% auto;
+}
+
+.panel-inner {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* Full-rectangle cover label: giant black letters on a solid accent
+   field, fading away once the pointer is on (or focus is in) the panel. */
+.panel-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  color: var(--text);
+  pointer-events: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+
+.panel:hover > .panel-cover,
+.panel:focus-within > .panel-cover {
+  opacity: 0;
+}
+
+.cover-line {
+  display: block;
+  font-size: min(13vw, 12rem);
+}
+
+#beyond .cover-line {
+  font-size: min(8.5vw, 7.75rem);
+}
+
+.cover-red {
+  background: var(--red);
+}
+
+.cover-blue {
+  background: var(--blue);
+}
+
+/* touch screens and the stacked mobile layout have no hover to lift the
+   curtain — skip it there */
+@media (hover: none), (max-width: 48rem) {
+  .panel-cover {
+    display: none;
+  }
+}
+
 /* big display text, the one loud thing on the site */
+.display-name,
 .panel-title {
   font-family: var(--font-sans);
   font-size: clamp(2.25rem, 6vw, 4.5rem);
@@ -978,6 +1750,202 @@ main.full {
   color: var(--text);
   text-transform: none;
   margin: 0 0 var(--space-3);
+}
+
+.display-name {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.beyond-list,
+.resume-list {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.beyond-list > li,
+.resume-list > li {
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.beyond-list > li:first-child,
+.resume-list > li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.resume-bullets {
+  margin: var(--space-1) 0 0;
+  padding-left: 1.1rem;
+  color: var(--dim);
+}
+
+.resume-bullets li {
+  margin-bottom: var(--space-1);
+}
+
+/* floating icon buttons pinned to the resume rectangle's corner */
+.float-icons {
+  position: sticky;
+  top: 0;
+  float: right;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  z-index: 2;
+}
+
+.float-icons a {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgba(19, 19, 19, 0.06);
+  transition: color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.float-icons a:hover {
+  color: var(--red);
+  border-color: var(--red);
+  transform: translateY(-1px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* the one-page resume preview — a small page you click to open full size */
+.resume-preview {
+  display: block;
+  width: min(17rem, 70%);
+  margin: var(--space-2) 0 var(--space-1);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(19, 19, 19, 0.08);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.resume-preview:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 18px rgba(31, 63, 166, 0.18);
+}
+
+.resume-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* resume projects: thumbnail + concise numbers-first blurb */
+.resume-projects {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+}
+
+.resume-projects > li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: var(--space-2);
+  align-items: start;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.resume-projects > li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.resume-thumb {
+  display: block;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+}
+
+.resume-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.25rem;
+}
+
+@media (max-width: 34rem) {
+  .resume-projects > li {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-thumb {
+    max-width: 14rem;
+  }
+}
+
+/* stack the rectangles vertically on small screens */
+@media (max-width: 48rem) {
+  .panels {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .panel {
+    margin-bottom: var(--space-2);
+  }
+
+  /* stacked panels have no fixed height for cards to fill — give the
+     carousel figures their natural 16:9 sizing back */
+  .panel#projects {
+    display: block;
+    overflow-y: visible;
+  }
+
+  .project-carousel article {
+    display: block;
+    height: auto;
+  }
+
+  .project-carousel .figure {
+    overflow: visible;
+  }
+
+  .project-carousel .figure figcaption {
+    display: block;
+  }
+
+  .project-carousel .figure-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Two portrait clips side by side leave each only half a phone's width,
+     which shrinks their label/prediction readout past legibility. Stack
+     them instead so each gets the full card width. */
+  .figure-media.figure-pair {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+    row-gap: 1px;
+    aspect-ratio: auto;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1230,3 +2198,14 @@ main.full {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* One keyboard-accessible control pauses every automatically playing demo. */
+.media-controls { width: 100%; max-width: var(--measure); min-height: 2.5rem; margin: 0 auto; padding: 0 1.5rem; text-align: right; }
+#demo-playback { color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .25rem; padding: .4rem .7rem; font: inherit; cursor: pointer; }
+#demo-playback:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* The homepage parks the demo toggle at the top right of a section heading. */
+.section-heading.has-control { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.section-heading.has-control #demo-playback { white-space: nowrap; }
+
+.portfolio-home .work-section { padding: var(--space-4) 0; }

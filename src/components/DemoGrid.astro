@@ -15,11 +15,11 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class:list={["figure-grid", items.length > 1 && "figure-grid-two"]}>
+<div class:list={["demo-grid", items.length > 1 && "demo-grid-two"]}>
   {items.map((item) => (
-    <figure class="figure">
+    <figure class="demo-figure">
       {item.image.endsWith(".mp4") ? (
-        <video controls data-loop playsinline muted preload="none" poster={item.poster} aria-label={item.alt}>
+        <video controls data-demo playsinline muted preload="none" poster={item.poster} aria-label={item.alt}>
           <source src={item.image} type="video/mp4" />
         </video>
       ) : (

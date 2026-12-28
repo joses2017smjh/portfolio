@@ -7,13 +7,12 @@ you can see on the site comes from the files below. Edit, save, refresh.
 
 | What you see | Where to edit it |
 |---|---|
-| Your name, the opening line, the About paragraph | `src/site.config.ts` |
-| Résumé / LinkedIn / GitHub links in the header | `src/layouts/Base.astro`, `src/resume.config.ts` |
-| The /beyond pages | `src/resume.config.ts` |
+| Your name, the line under it, the bio paragraph | `src/site.config.ts` |
+| GitHub / LinkedIn / Email / Resume links | `src/site.config.ts` (the `links` array) |
+| Resume panel + "Beyond programming" panel text | `src/resume.config.ts` |
 | Everything on a project card and its detail page | `src/content/projects/<project>.mdx` |
 | Entries on the /now page | `src/content/now/<date>-<name>.md` |
 | The images themselves | `public/media/<project>/` |
-| Homepage thumbnails | `scripts/make-thumbs.mjs` |
 | Your resume | drop the PDF at `public/resume.pdf` |
 | Colors, fonts, spacing | the `:root` block at the top of `src/styles/global.css` |
 | Section headings ("Projects", "Now"), nav labels | `src/pages/index.astro`, `src/pages/now.astro`, `src/layouts/Base.astro` |
@@ -59,8 +58,8 @@ Rules of thumb:
   writing, leave the optional `sections:` field out of the frontmatter
   entirely.
 
-Use the labeled fields when you want the strict, consistent look (the card,
-the figure grids). Use the markdown body when you just want
+Use the labeled fields when you want the strict, consistent look (the card
+summary, the figure grids). Use the markdown body when you just want
 to write.
 
 ## Editing project text
@@ -70,12 +69,12 @@ Open the project's file in `src/content/projects/`. It's all labeled fields:
 ```yaml
 title: "..."        # max 60 characters
 summary: "..."      # case-study intro and page description — max 120
-card:               # the homepage shows only the title and the tags
+card:               # concise homepage copy; full detail stays below
   title: "..."      # max 45 characters
+  summary: "..."    # what you built — max 100
+  evidence: "..."   # one result with its scope — max 120
+  caption: "..."    # brief demo context — max 80
   tags: ["Python", "PyTorch", "Robotics"] # exactly 3 relevant keywords
-  summary: "..."    # kept for reuse, not shown — max 100
-  evidence: "..."   # kept for reuse, not shown — max 120
-  caption: "..."    # kept for reuse, not shown — max 80
 problem: >-         # 2-3 sentences — max 400
   ...
 approach: >-        # 3-5 sentences — max 700
@@ -148,22 +147,24 @@ brand:
 
 ## Reordering / adding / hiding projects
 
-- The homepage is one grid. `track:` sets the group order: `humanoid`,
-  `hardware`, `rag`, `vision`, `coursework`. `order:` sorts inside a group.
-- Each card needs a thumbnail. Add a line to `scripts/make-thumbs.mjs` and run
-  `node scripts/make-thumbs.mjs`.
+- `track:` places each project in a homepage row: `humanoid`, `rag`, or
+  `vision`. `hardware` stays linked from the hardware section; `coursework`
+  appears in the compact graduate-work list.
+- The three featured rows show three, two, and three cards on a desktop;
+  cards stack on narrow screens. Keep the group headings in `src/pages/index.astro`.
+- Use `repo:` for the source repository and optional `technicalReadme:` for
+  a focused report when multiple case studies share one repository. The
+  Technical README link otherwise defaults to the repository README.
 - The link row on a project page comes from `repo:` (Code), `technicalReadme:`
   (Report, when it is more than the repository README), `paper:` and `demo:`.
-  Put supporting records in `links:`; they appear once, at the end.
+  Supporting records go in `links:`; they appear once, at the end.
+- `order: 1` in each `.mdx` controls position (lowest first) and the FIG.
+  number.
 - New project = new `.mdx` file in the same folder; the filename becomes
   the URL.
 - `draft: true` hides a project without deleting it.
-- `scripts/check-portfolio.mjs` lists the projects in order and keeps the
-  homepage under 230 words and 20 links. Update its list when you add one.
 
 ## Adding a /now entry
-
-The /now and /beyond pages are live but are not in the header.
 
 New file `src/content/now/2026-09-01-whatever.md`:
 

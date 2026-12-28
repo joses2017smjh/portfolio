@@ -5,9 +5,10 @@ with custom properties, no client framework. Deployed on Vercel.
 
 [Live portfolio](https://jose-sanchez-portfolio-com.vercel.app) · [Project README template](docs/PROJECT_README_TEMPLATE.md) · [Demo shot lists](docs/DEMO_SHOT_LISTS.md) · [Refresh audit](docs/PORTFOLIO_REFRESH_2026-10-12.md)
 
-The homepage is one grid of projects: a picture, the tools, and the title. Each
-project page opens with the demo and its result, then shows every technical
-section in full. [Validation of the October refresh](docs/VALIDATION_2026-10-12.md).
+The October 12 refresh provides two paths: robotics and computer vision, plus
+AI/software and agentic RAG. Seven visual case studies connect working demos
+to source code, evaluations, and current limits. Project pages lead with the demo
+and its result, then show every technical section in full. [Validation](docs/VALIDATION_2026-10-12.md).
 
 ## Reproduce on any machine
 
@@ -39,9 +40,8 @@ Media rules:
   `prefers-reduced-motion` fallback, where videos don't autoplay). Every video
   also has manual controls and a descriptive label.
 - No motion asset? Set `image:` instead.
-- `track:` (`humanoid`, `hardware`, `rag`, `vision`, `coursework`) and `order:` set
-  the position in the homepage grid.
-- The homepage thumbnail is cut by `node scripts/make-thumbs.mjs`.
+- `track: robotics`, `track: ai`, or `track: coursework` selects the homepage section.
+- `order:` controls list position and the site-wide figure number.
 - `draft: true` hides an entry from the build.
 
 ## Add a /now entry
@@ -63,8 +63,9 @@ static files to `dist/`; no application server or private API keys are required.
 
 ## Design system
 
+Project pages add [src/styles/project-page.css](src/styles/project-page.css).
 Tokens live in [src/styles/global.css](src/styles/global.css): white
 background and readable grey text (blue links, red hover/active), type
 (Instrument Sans body, Fragment Mono for tags/dates/captions/section
-dates and the header), spacing scale, and plain captioned figures. All links
-open in the same tab by design.
+headers), spacing scale, and the figure system (`FIG. NN` + hairline rule +
+mono caption on every visual). All links open in the same tab by design.
