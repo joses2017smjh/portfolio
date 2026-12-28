@@ -78,7 +78,7 @@ for (const evidence of ["0.0445", "0.0057", "Five saved best-validation scores",
   assert.ok(depth.includes(evidence), `Missing depth result boundary: ${evidence}`);
 }
 const soccer = plain(readPage("projects/agentic-soccer-mcp"));
-for (const evidence of ["1,520 matches", "1.0229", "0.9407 closing market", "86.9%", "90% target", "synthetic model and demo backends", "historical results are a separate evaluation", "do not establish live profitability"]) {
+for (const evidence of ["1,520 matches", "1.0380", "0.9407 closing market", "86.9%", "90% target", "synthetic model and demo backends", "historical results are a separate evaluation", "do not establish live profitability"]) {
   assert.ok(soccer.includes(evidence), `Missing soccer result boundary: ${evidence}`);
 }
 const metanavit = plain(readPage("projects/metanavit"));
