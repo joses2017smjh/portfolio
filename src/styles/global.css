@@ -910,7 +910,6 @@ main:not(.full) > .figure > .figure-media:has(> video):not(.figure-pair) video {
    point clouds, tall for the DoM decodes. Let those frames follow the
    asset instead of forcing 16:9, which would letterbox them down to
    nothing. Still images (charts, diagrams) keep the uniform box. */
-main:not(.full) .figure-strip .figure-media:has(> video),
 main:not(.full) .figure-pair:has(video) {
   aspect-ratio: auto;
 }
@@ -1209,26 +1208,6 @@ a.figure-media:hover {
 
 .tag-list li:first-child::before {
   content: none;
-}
-
-/* ---------------------------------------------------------------------------
-   Figure strip — horizontal scroll-snap slider for secondary figures
-   --------------------------------------------------------------------------- */
-.figure-strip {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(85%, 34rem);
-  gap: var(--space-2);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: var(--space-1);
-  scrollbar-width: thin;
-  scrollbar-color: var(--hairline) transparent;
-}
-
-.figure-strip .strip-item {
-  scroll-snap-align: start;
-  margin: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1640,120 +1619,6 @@ a.tile:hover .tile-title {
   background: var(--surface);
   padding: 0.1em 0.35em;
   border-radius: 3px;
-}
-
-/* ---------------------------------------------------------------------------
-   System diagram — wider than the measure, so the labels stay readable
-   --------------------------------------------------------------------------- */
-.diagram {
-  margin: var(--space-3) 0;
-  /* break out of the reading measure up to the viewport */
-  width: min(72rem, 92vw);
-  margin-inline: calc(50% - min(36rem, 46vw));
-}
-
-.diagram-media {
-  display: block;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  overflow: hidden;
-  background: var(--bg);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-
-.diagram-media:hover {
-  border-color: var(--blue);
-  box-shadow: 0 2px 14px rgba(31, 63, 166, 0.14);
-}
-
-.diagram-media img {
-  width: 100%;
-  height: auto;
-}
-
-.diagram figcaption {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--faint);
-  margin-top: var(--space-1);
-}
-
-/* ---------------------------------------------------------------------------
-   Paper strip — the write-up's pages, read by scrolling sideways
-   --------------------------------------------------------------------------- */
-.paper {
-  margin: var(--space-3) 0;
-}
-
-.paper-rule {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  margin-bottom: var(--space-1);
-}
-
-.paper-rule::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid var(--hairline);
-  transform: translateY(-0.25em);
-}
-
-.paper-strip {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 var(--space-1);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(78%, 30rem);
-  gap: var(--space-2);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--hairline) transparent;
-}
-
-.paper-strip > li {
-  scroll-snap-align: center;
-}
-
-.paper-page {
-  position: relative;
-  display: block;
-  border: 1px solid var(--hairline);
-  border-radius: 3px;
-  overflow: hidden;
-  background: var(--bg);
-  box-shadow: 0 2px 12px rgba(19, 19, 19, 0.07);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-
-.paper-page:hover {
-  border-color: var(--blue);
-  box-shadow: 0 4px 18px rgba(31, 63, 166, 0.16);
-}
-
-.paper-page img {
-  width: 100%;
-  height: auto;
-}
-
-/* folio number, bottom-right of each sheet */
-.paper-folio {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--faint);
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  padding: 0 0.35em;
-  border-radius: 2px;
-}
-
-.paper-note {
-  margin-top: var(--space-1);
 }
 
 /* ---------------------------------------------------------------------------
@@ -2306,13 +2171,6 @@ main.full {
   text-wrap: balance;
 }
 
-.project-outcome {
-  padding: var(--space-3);
-  /* a project with its own brand sets these two (see [slug].astro); every other page keeps the site's colours */
-  background: var(--project-wash, var(--surface));
-  border-left: 3px solid var(--project-accent, var(--blue));
-}
-
 /* A project's logo beside its title: the mark and the name read as one line, and wrap together on a phone. */
 .title-with-logo {
   display: flex;
@@ -2326,35 +2184,6 @@ main.full {
   height: 3.5rem;
   border-radius: 12px;
   image-rendering: pixelated;
-}
-
-.project-outcome h2 {
-  margin-top: 0;
-  color: var(--text);
-}
-
-.project-outcome p {
-  margin-bottom: 0;
-}
-
-.project-details {
-  border-block: 1px solid var(--hairline);
-  margin-top: var(--space-4);
-  padding-block: var(--space-2);
-}
-
-.project-details > summary {
-  color: var(--blue);
-  cursor: pointer;
-}
-
-.project-details > summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 4px;
-}
-
-.project-details[open] {
-  padding-bottom: var(--space-3);
 }
 
 /* ---------------------------------------------------------------------------

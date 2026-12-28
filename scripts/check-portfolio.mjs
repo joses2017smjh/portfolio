@@ -44,6 +44,18 @@ assert.ok(humanoid.includes("/projects/berkeley-humanoid-vr"), "Physical hardwar
 assert.ok(home.includes('href="https://www.linkedin.com/in/jose-j-sanchez-gonzalez/">LinkedIn</a>'), "LinkedIn tab must use the current profile URL");
 assert.ok(section("hardware").includes("passthrough is missing from this Quest recording"), "The AR recording limitation must appear beside Figure 9");
 const vr = readPage("projects/berkeley-humanoid-vr");
+// Project pages: every section open, one short row of links, and a style for the failed-run frame,
+// whose class name is built in code.
+for (const slug of readdirSync(join(dist, "projects"))) {
+  const html = readPage(`projects/${slug}`);
+  assert.ok(!html.includes("<details"), `Project sections must stay open: ${slug}`);
+  const row = html.match(/<nav class="project-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  const links = (row.match(/<a /g) ?? []).length;
+  assert.ok(links >= 1 && links <= 3, `One to three resource links: ${slug}`);
+}
+const styles = readdirSync(join(dist, "_astro")).filter((f) => f.endsWith(".css")).map((f) => readFileSync(join(dist, "_astro", f), "utf8")).join("\n");
+assert.ok(readPage("projects/isaac-folding").includes("demo-fail") && (styles + readPage("projects/isaac-folding")).includes(".demo-fail"), "The failed run must keep its red frame");
+
 const vrPanelNames = ["developer-mode.jpg", "sensor-diagnostics.jpg", "calibration-onshape.jpg"];
 const vrPanelPositions = vrPanelNames.map((name) => vr.indexOf(name));
 assert.ok(vrPanelPositions.every((position, index) => position >= 0 && (index === 0 || position > vrPanelPositions[index - 1])), "VR panels must show developer mode, sensor diagnostics, then calibration / Onshape");

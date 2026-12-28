@@ -7,8 +7,8 @@ with custom properties, no client framework. Deployed on Vercel.
 
 The October 12 refresh provides two paths: robotics and computer vision, plus
 AI/software and agentic RAG. Seven visual case studies connect working demos
-to source code, evaluations, and current limits. Project pages lead with results;
-long engineering notes expand on demand. [Validation](docs/VALIDATION_2026-10-12.md).
+to source code, evaluations, and current limits. Project pages lead with the demo
+and its result, then show every technical section in full. [Validation](docs/VALIDATION_2026-10-12.md).
 
 ## Reproduce on any machine
 
@@ -63,6 +63,7 @@ static files to `dist/`; no application server or private API keys are required.
 
 ## Design system
 
+Project pages add [src/styles/project-page.css](src/styles/project-page.css).
 Tokens live in [src/styles/global.css](src/styles/global.css): white
 background and readable grey text (blue links, red hover/active), type
 (Instrument Sans body, Fragment Mono for tags/dates/captions/section

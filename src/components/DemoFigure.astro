@@ -1,0 +1,107 @@
+---
+/**
+ * A project page's main clip or picture, with its caption.
+ */
+interface Props {
+  video?: string | undefined;
+  poster?: string | undefined;
+  image?: string | undefined;
+  /** Two clips side by side in one frame; wins over `image` when set. */
+  pair?:
+    | readonly {
+        image: string;
+        alt: string;
+        poster?: string | undefined;
+        outcome?: "pass" | "fail" | undefined;
+        tag?: string | undefined;
+      }[]
+    | undefined;
+  alt: string;
+  caption: string;
+  /** Eager-load only the hero figure on a detail page. */
+  eager?: boolean;
+}
+
+const {
+  video,
+  poster,
+  image,
+  pair,
+  alt,
+  caption,
+  eager = false,
+} = Astro.props;
+---
+
+<figure class="demo-figure">
+  <div class:list={[pair && "demo-pair"]}>
+    {
+      pair ? (
+        /* demo clips ship as mp4 — hardware decoded, and paused when
+           off-screen, which an animated GIF can never be */
+        pair.map((item) => {
+          /* The tag is not decoration: colour alone would leave the
+             outcome invisible to anyone who cannot see the red frame. */
+          const tag =
+            item.tag ??
+            (item.outcome === "fail"
+              ? "Failure"
+              : item.outcome === "pass"
+                ? "Scored fold"
+                : undefined);
+          return (
+            <div
+              class:list={[item.outcome && `demo-${item.outcome}`]}
+            >
+              {item.image.endsWith(".mp4") ? (
+                <video
+                  controls
+                  data-demo
+                  playsinline
+                  muted
+                  preload="none"
+                  poster={item.poster}
+                  aria-label={item.alt}
+                >
+                  <source src={item.image} type="video/mp4" />
+                </video>
+              ) : (
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading={eager ? "eager" : "lazy"}
+                  decoding="async"
+                  width="480"
+                  height="520"
+                />
+              )}
+              {tag && <span class="demo-tag">{tag}</span>}
+            </div>
+          );
+        })
+      ) : video ? (
+        <video
+          controls
+          data-demo
+          playsinline
+          muted
+          preload="none"
+          poster={poster}
+          aria-label={alt}
+        >
+          <source src={video} type={video.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+        </video>
+      ) : (
+        <img
+          src={image}
+          alt={alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          width="1280"
+          height="720"
+        />
+      )
+    }
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

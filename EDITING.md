@@ -53,13 +53,13 @@ Rules of thumb:
   `.mp4` gives a looping clip.
 - Pictures live in `public/media/<project>/`; the path in the markdown always
   starts at `/media/`.
-- This free-form section renders after Problem / Approach / Result and the
-  numbered figure sections, and before Stack. If you only want free-form
+- This free-form section renders after Result / Problem / Approach / What I
+  built and the `sections:` figures. If you only want free-form
   writing, leave the optional `sections:` field out of the frontmatter
   entirely.
 
 Use the labeled fields when you want the strict, consistent look (the card
-summary, the FIG. NN figure strips). Use the markdown body when you just want
+summary, the figure grids). Use the markdown body when you just want
 to write.
 
 ## Editing project text
@@ -100,7 +100,7 @@ alt: "One sentence describing it for screen readers."
 figcaption: "Short caption under the figure."  # max 120
 ```
 
-3. Gallery slides (the horizontal strip on detail pages) are the same three
+3. Extra figures (the grid under "Figures" on detail pages) are the same three
    lines repeated under `gallery:` — add, remove, or reorder freely:
 
 ```yaml
@@ -113,11 +113,9 @@ gallery:
 For a video loop instead of an image, use `video:` plus a required
 `poster:` frame (shown to reduced-motion visitors), and drop `image:`.
 
-4. Everything in `sections:`, `gallery:` and the markdown body sits inside the
-   collapsed "More demos, engineering decisions, and evaluation notes" panel.
-   To show one chart without a click, right under "Result & current
-   limits", set `keyFigure:` (see `metanavit.mdx`). It becomes FIG. NNA, and
-   the section figures letter on from B:
+4. Every section on a project page is open; nothing sits behind a click. To
+   put one chart right under "Result and limits", set `keyFigure:` (see
+   `metanavit.mdx`):
 
 ```yaml
 keyFigure:
@@ -133,14 +131,13 @@ keyFigure:
 ```
 
 5. A project with its own logo and colours can set `brand:`. The logo goes
-   beside the page title, and the two colours tint that page's "Result &
-   current limits" box. Pages without `brand:` keep the site's blue and grey:
+   beside the page title, and the accent colours the rule beside "Result and
+   limits". Pages without `brand:` keep the site's blue:
 
 ```yaml
 brand:
   logo: "/media/metanavit/logo.jpeg"
-  accent: "#1767a8"   # the box's left rule; keep it readable on white
-  wash: "#e7f5fe"     # the box's background; body text sits on it
+  accent: "#1767a8"   # keep it readable on white
 ```
 
    The MetaNaviT charts take their blues from the same logo. They are
@@ -158,6 +155,9 @@ brand:
 - Use `repo:` for the source repository and optional `technicalReadme:` for
   a focused report when multiple case studies share one repository. The
   Technical README link otherwise defaults to the repository README.
+- The link row on a project page comes from `repo:` (Code), `technicalReadme:`
+  (Report, when it is more than the repository README), `paper:` and `demo:`.
+  Supporting records go in `links:`; they appear once, at the end.
 - `order: 1` in each `.mdx` controls position (lowest first) and the FIG.
   number.
 - New project = new `.mdx` file in the same folder; the filename becomes

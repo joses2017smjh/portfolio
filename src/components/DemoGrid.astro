@@ -1,0 +1,31 @@
+---
+/**
+ * Supporting figures of one section: a single figure takes the full width,
+ * several sit two to a row.
+ */
+interface Props {
+  items: readonly {
+    image: string;
+    alt: string;
+    caption: string;
+    poster?: string | undefined;
+  }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class:list={["demo-grid", items.length > 1 && "demo-grid-two"]}>
+  {items.map((item) => (
+    <figure class="demo-figure">
+      {item.image.endsWith(".mp4") ? (
+        <video controls data-demo playsinline muted preload="none" poster={item.poster} aria-label={item.alt}>
+          <source src={item.image} type="video/mp4" />
+        </video>
+      ) : (
+        <a href={item.image}><img src={item.image} alt={item.alt} loading="lazy" decoding="async" /></a>
+      )}
+      <figcaption>{item.caption}</figcaption>
+    </figure>
+  ))}
+</div>
