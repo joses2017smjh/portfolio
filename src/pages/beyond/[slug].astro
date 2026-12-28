@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import BuildLog from "../../components/BuildLog.astro";
 import DogSwitcher from "../../components/DogSwitcher.astro";
+import StripCounter from "../../components/StripCounter.astro";
 import { beyond } from "../../beyond.config";
 import { humanoid } from "../../humanoid.config";
 
@@ -73,4 +74,5 @@ const rest = body.slice(1);
   <p class="meta section-back section-back-end">
     <a href="/beyond">&larr; Back to Beyond programming</a> · <a href="/">Home</a>
   </p>
+  <StripCounter />
 </Base>

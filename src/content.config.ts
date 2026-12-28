@@ -39,7 +39,8 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     // A focused report when several case studies share a repository.
     technicalReadme: z.string().url().optional(),
-    paper: z.string().url().optional(),
+    // The write-up: a full URL, or a PDF under /media/papers/.
+    paper: z.string().optional(),
     // A system diagram, shown full width at its own proportions rather
     // than squeezed into the 16:9 figure box — detail has to stay legible.
     diagram: z
@@ -49,18 +50,16 @@ const projects = defineCollection({
         caption: z.string().max(160),
       })
       .optional(),
-    // A project's own mark and colours, opt-in: the logo sits beside the page title, and the accent and wash colour
-    // the "Result & current limits" box. Pages without it keep the site's blue and grey.
+    // A project's own mark and colours, opt-in: the logo sits beside the page title, and the accent colours
+    // the rule beside "Result and limits". Pages without it keep the site's blue.
     brand: z
       .object({
         logo: z.string(),
         accent: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-        wash: z.string().regex(/^#[0-9a-fA-F]{6}$/),
       })
       .optional(),
-    // One chart shown open, right under "Result & current limits", for a
-    // project whose headline result is a chart; everything else stays in the
-    // collapsed details. It takes letter A, and section strips continue after.
+    // One chart right under "Result and limits", for a project whose headline
+    // result is a chart.
     keyFigure: z
       .object({
         image: z.string(),
@@ -83,26 +82,11 @@ const projects = defineCollection({
       .array(z.object({ label: z.string().max(40), href: z.string().url() }))
       .max(4)
       .optional(),
-    // The write-up, rendered page by page and read by scrolling sideways.
-    paperStrip: z
-      .object({
-        pdf: z.string(),
-        // page image path with {n} standing in for the page number
-        pages: z.string(),
-        count: z.number().int().positive().max(30),
-      })
-      .optional(),
     demo: z.string().url().optional(),
     // Media, from /public. Provide video (mp4/webm) when a motion asset
     // exists; poster is required with video (reduced-motion fallback).
     video: z.string().optional(),
     poster: z.string().optional(),
-    // A separately cut clip for the card, when the card wants a tighter
-    // edit than the detail page (the full take stays in `video`).
-    cardVideo: z.string().optional(),
-    // Portrait card clips letterbox in the wide card box; this zooms them
-    // to fill it. Wide clips must leave it off or they lose their edges.
-    cardZoom: z.boolean().default(false),
     image: z.string().optional(),
     // Two clips shown side by side inside the hero figure, both playing
     // at once (a good/bad pair reads better together than in sequence).
@@ -125,9 +109,8 @@ const projects = defineCollection({
       .optional(),
     alt: z.string().max(160),
     figcaption: z.string().max(120),
-    // Named demo sections on the detail page (e.g. one per model), each
-    // with its own figure strip. Their letters run first; the gallery's
-    // continue after them.
+    // Named sections on the detail page (e.g. one per model), each with its
+    // own figures.
     sections: z
       .array(
         z.object({
@@ -149,8 +132,7 @@ const projects = defineCollection({
       )
       .max(4)
       .optional(),
-    // Extra figures shown as a horizontal scroll-snap strip on the
-    // detail page (FIG. NNA, NNB, ...).
+    // Extra figures shown after the sections.
     gallery: z
       .array(
         z.object({
@@ -162,7 +144,7 @@ const projects = defineCollection({
       .max(8)
       .optional(),
     date: z.coerce.date(),
-    // Lower = earlier in the list (and lower figure number).
+    // Lower = earlier inside its track.
     order: z.number().int().nonnegative(),
     draft: z.boolean().default(false),
   })

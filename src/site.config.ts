@@ -8,8 +8,9 @@ export const site = {
     "I build robot perception, control, and simulation.",
   seeking: "Seeking robotics software, AI/ML, and computer vision engineering roles.",
   bio: [
-    "My robotics work connects perception to action through RGB-D control, metric-depth inference, humanoid policy evaluation, and physical arm teleoperation. My AI software work covers agentic retrieval and MCP tools with traceable results.",
-    "I earned an M.S. in Artificial Intelligence and a B.S. in Computer Science at Oregon State University. Each case study shows my contribution, the evidence, and the remaining limitations.",
+    "I earned an M.S. in Artificial Intelligence (2026) and a B.S. in Computer Science (2025) at Oregon State University, where I was a graduate teaching assistant, a math and computer science tutor, and an IDEA Lab researcher.",
+    "I built a Berkeley Humanoid Lite and control its arms from a Quest headset.",
+    "My other work covers humanoid simulation, vision-guided manipulation, metric depth, and retrieval software.",
   ].join(" "),
   email: "josejsanchez20172@gmail.com",
   links: [

@@ -1,10 +1,8 @@
 ---
 /**
- * The figure system: every visual on the site is a numbered figure with a
- * mono caption, like a well-set paper. Numbers come from project order.
+ * A project page's main clip or picture, with its caption.
  */
 interface Props {
-  number: number;
   video?: string | undefined;
   poster?: string | undefined;
   image?: string | undefined;
@@ -22,12 +20,9 @@ interface Props {
   caption: string;
   /** Eager-load only the hero figure on a detail page. */
   eager?: boolean;
-  /** Make the media itself a link (the caption stays plain text). */
-  href?: string | undefined;
 }
 
 const {
-  number,
   video,
   poster,
   image,
@@ -35,19 +30,11 @@ const {
   alt,
   caption,
   eager = false,
-  href,
 } = Astro.props;
-const label = `FIG. ${String(number).padStart(2, "0")}`;
-// Keep native video controls outside links; the case-study link remains below.
-const mediaHref = video || pair ? undefined : href;
-const Media = mediaHref ? "a" : "div";
 ---
 
 <figure class="figure">
-  <div class="figure-rule" aria-hidden="true">
-    <span class="figure-number">{label}</span>
-  </div>
-  <Media class:list={["figure-media", pair && "figure-pair"]} href={mediaHref}>
+  <div class:list={["figure-media", pair && "figure-pair"]}>
     {
       pair ? (
         /* demo clips ship as mp4 — hardware decoded, and paused when
@@ -115,6 +102,6 @@ const Media = mediaHref ? "a" : "div";
         />
       )
     }
-  </Media>
-  <figcaption>{label} — {caption}</figcaption>
+  </div>
+  <figcaption>{caption}</figcaption>
 </figure>

@@ -2,9 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import Figure from "../../components/Figure.astro";
 import FigureStrip from "../../components/FigureStrip.astro";
-import PaperStrip from "../../components/PaperStrip.astro";
-import ScrollRuler from "../../components/ScrollRuler.astro";
-import TagList from "../../components/TagList.astro";
 import { render } from "astro:content";
 import { sortedProjects } from "../../lib/projects";
 
@@ -12,243 +9,119 @@ export async function getStaticPaths() {
   const projects = await sortedProjects();
   return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: { project, number: i + 1 },
+    props: { project, previous: projects[i - 1], next: projects[i + 1] },
   }));
 }
 
-const { project, number } = Astro.props;
+const { project, previous, next } = Astro.props;
 const {
-  title,
-  summary,
-  problem,
-  approach,
-  contribution,
-  result,
-  tags,
-  repo,
-  technicalReadme,
-  paper,
-  paperStrip,
-  diagram,
-  keyFigure,
-  brand,
-  links = [],
-  demo,
-  video,
-  poster,
-  image,
-  pair,
-  alt,
-  figcaption,
-  sections = [],
-  gallery,
+  title, summary, problem, approach, contribution, result, tags,
+  repo, technicalReadme, paper, demo, links = [],
+  diagram, keyFigure, brand,
+  video, poster, image, pair, alt, figcaption,
+  sections = [], gallery = [],
 } = project.data;
 
-// Anything written below the frontmatter renders here, in the order it is
-// written — plain markdown, so text and pictures can be reshuffled freely
-// without touching a component. See EDITING.md.
+// Anything written below the frontmatter renders after the sections, in the
+// order it is written. See EDITING.md.
 const { Content } = await render(project);
-const trackAnchor = {
-  humanoid: "projects",
-  rag: "ai-software",
-  vision: "vision-vla",
-  hardware: "beyond",
-  coursework: "coursework",
-}[project.data.track];
 
-// One FIG. NNA…NNZ letter sequence across every strip on the page:
-// section strips letter first, the gallery continues after them.
-// A key figure, when there is one, takes letter A.
-const pad = String(number).padStart(2, "0");
-const sectionOffsets: number[] = [];
-let letterCount = keyFigure ? 1 : 0;
-for (const s of sections) {
-  sectionOffsets.push(letterCount);
-  letterCount += s.figures?.length ?? 0;
-}
+// One short row of links. A README of the same repository is not a second
+// link, and neither is a demo that is the clip already on this page.
+const resources = [
+  { label: "Code", href: repo },
+  { label: "Report", href: technicalReadme?.startsWith(`${repo}#`) ? undefined : technicalReadme },
+  { label: "Paper", href: paper },
+  { label: "Demo", href: video && demo?.endsWith(video) ? undefined : demo },
+].filter((r) => r.href);
+
+// Supporting records that the text below does not already link to.
+const inBody = (href: string) => [`(${href})`, `"${href}"`].some((s) => project.body?.includes(s));
+const records = links.filter((l) => !inBody(l.href));
 ---
 
 <Base title={`${title} — Jose Sanchez Gonzalez`} description={summary}>
-  <ScrollRuler />
-  <p class="meta"><a href={`/#${trackAnchor}`}>&larr; Selected work</a></p>
-  {
-    brand && (
-      <style
-        is:inline
-        set:html={`:root{--project-accent:${brand.accent};--project-wash:${brand.wash}}`}
-      />
-    )
-  }
-  <h1 class={brand ? "title-with-logo" : undefined}>{brand && <img class="project-logo" src={brand.logo} alt="" width="64" height="64" decoding="async" />}{brand ? <span>{title}</span> : title}</h1>
-  <p class="detail-summary">{summary}</p>
-  <nav class="project-links" aria-label="Project resources">
-    {(technicalReadme || repo) && <a href={technicalReadme ?? `${repo}#readme`}>Technical README</a>}
-    {repo && <a href={repo}>Source code</a>}
-    {demo && <a href={demo}>Watch demo</a>}
-    {paper && <a href={paper}>Read paper</a>}
-  </nav>
+  <article class="project-page">
+    {brand && <style is:inline set:html={`:root{--project-accent:${brand.accent}}`} />}
+    <h1 class={brand ? "title-with-logo" : undefined}>
+      {brand && <img class="project-logo" src={brand.logo} alt="" width="64" height="64" decoding="async" />}
+      <span>{title}</span>
+    </h1>
+    <p class="project-tools">{tags.join(", ")}</p>
+    <nav class="project-links" aria-label="Project resources">
+      {resources.map((r) => <a href={r.href}>{r.label}</a>)}
+    </nav>
+    <p>{summary}</p>
 
-  <Figure
-    number={number}
-    video={video}
-    poster={poster}
-    image={image}
-    pair={pair}
-    alt={alt}
-    caption={figcaption}
-    eager
-  />
+    <Figure video={video} poster={poster} image={image} pair={pair} alt={alt} caption={figcaption} eager />
 
-  <section class="project-outcome" aria-labelledby="result-title">
-    <h2 id="result-title">Result & current limits</h2>
-    <p>{result}</p>
-  </section>
+    <section class="project-outcome" aria-labelledby="result-title">
+      <h2 id="result-title">Result and limits</h2>
+      <p>{result}</p>
+    </section>
 
-  {
-    keyFigure && (
+    {keyFigure && (
       <figure class="figure key-figure">
-        <div class="figure-rule" aria-hidden="true">
-          <span class="figure-number">{`FIG. ${pad}A`}</span>
-        </div>
         <a href={keyFigure.image}>
           <picture>
             {keyFigure.narrow && (
-              <source
-                media="(max-width: 480px)"
-                srcset={keyFigure.narrow.image}
-                width={keyFigure.narrow.width}
-                height={keyFigure.narrow.height}
-              />
+              <source media="(max-width: 480px)" srcset={keyFigure.narrow.image} width={keyFigure.narrow.width} height={keyFigure.narrow.height} />
             )}
-            <img
-              src={keyFigure.image}
-              alt={keyFigure.alt}
-              loading="lazy"
-              decoding="async"
-              width={keyFigure.width}
-              height={keyFigure.height}
-            />
+            <img src={keyFigure.image} alt={keyFigure.alt} loading="lazy" decoding="async" width={keyFigure.width} height={keyFigure.height} />
           </picture>
         </a>
-        <figcaption>{`FIG. ${pad}A — ${keyFigure.caption}`}</figcaption>
+        <figcaption>{keyFigure.caption}</figcaption>
       </figure>
-    )
-  }
+    )}
 
-  <h2>Problem</h2>
-  <p>{problem}</p>
+    <h2>Problem</h2>
+    <p>{problem}</p>
 
-  <h2>Solution</h2>
-  <p>{approach}</p>
+    <h2>Approach</h2>
+    <p>{approach}</p>
 
-  <h2>What I built</h2>
-  <p>{contribution}</p>
+    <h2>What I built</h2>
+    <p>{contribution}</p>
 
-  <h2>Technologies</h2>
-  <TagList tags={tags} />
-
-  <details class="project-details">
-    <summary>More demos, engineering decisions, and evaluation notes</summary>
-  {
-    diagram && (
+    {diagram && (
       <>
         <h2>Architecture</h2>
-        <figure class="diagram">
-          <a href={diagram.image} class="diagram-media">
-            <img src={diagram.image} alt={diagram.alt} loading="lazy" decoding="async" />
-          </a>
+        <figure class="figure">
+          <a href={diagram.image}><img src={diagram.image} alt={diagram.alt} loading="lazy" decoding="async" /></a>
           <figcaption>{diagram.caption}</figcaption>
         </figure>
       </>
-    )
-  }
+    )}
 
-  {
-    sections.map((section, i) => (
+    {sections.map((section) => (
       <>
         <h2>{section.heading}</h2>
         {section.body && <p>{section.body}</p>}
-        {section.figures && section.figures.length > 0 && (
-          <FigureStrip
-            number={number}
-            items={section.figures}
-            letterOffset={sectionOffsets[i]}
-          />
-        )}
+        {section.figures && section.figures.length > 0 && <FigureStrip items={section.figures} />}
       </>
-    ))
-  }
+    ))}
 
-  {
-    gallery && gallery.length > 0 && (
+    {gallery.length > 0 && (
       <>
         <h2>Figures</h2>
-        <FigureStrip number={number} items={gallery} letterOffset={letterCount} />
+        <FigureStrip items={gallery} />
       </>
-    )
-  }
+    )}
 
-  {
-    paperStrip && (
-      <>
-        <h2>Paper</h2>
-        <PaperStrip
-          pdf={paperStrip.pdf}
-          pages={paperStrip.pages}
-          count={paperStrip.count}
-          title={title}
-        />
-      </>
-    )
-  }
+    {/* free-form markdown written under the frontmatter, in its own order */}
+    <div class="prose">
+      <Content />
+    </div>
 
-  {/* free-form markdown written under the frontmatter, in its own order */}
-  <div class="prose">
-    <Content />
-  </div>
-  </details>
+    {records.length > 0 && (
+      <p class="project-records">
+        Records: {records.map((l, i) => <>{i > 0 && ", "}<a href={l.href}>{l.label}</a></>)}
+      </p>
+    )}
 
-  {
-    (repo || paper || demo || links.length > 0) && (
-      <>
-        <h2>Links</h2>
-        <div class="project-links">
-          {repo && <a href={repo}>GitHub</a>}
-          {paper && <a href={paper}>Paper</a>}
-          {demo && <a href={demo}>Demo</a>}
-          {links.map((l) => (
-            <a href={l.href}>{l.label}</a>
-          ))}
-        </div>
-      </>
-    )
-  }
-
-  <script>
-    // Existing links to MDX headings must reveal their collapsed evidence.
-    function revealLinkedEvidence() {
-      let id;
-      try {
-        id = decodeURIComponent(window.location.hash.slice(1));
-      } catch {
-        return;
-      }
-      const target = id && document.getElementById(id);
-      if (!target) return;
-
-      let ancestor = target.parentElement;
-      let opened = false;
-      while (ancestor) {
-        if (ancestor instanceof HTMLDetailsElement && !ancestor.open) {
-          ancestor.open = true;
-          opened = true;
-        }
-        ancestor = ancestor.parentElement;
-      }
-      if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
-    }
-
-    revealLinkedEvidence();
-    window.addEventListener("hashchange", revealLinkedEvidence);
-  </script>
+    <nav class="project-pager" aria-label="More projects">
+      {previous && <a href={`/projects/${previous.id}`}><span>Previous</span>{previous.data.card.title}</a>}
+      {next && <a class="pager-next" href={`/projects/${next.id}`}><span>Next</span>{next.data.card.title}</a>}
+    </nav>
+  </article>
 </Base>
